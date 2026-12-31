@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Afra &amp; Arif — Söz Davetiyesi</title>
   <meta property="og:title" content="Afra &amp; Arif — Söz Davetiyesi" />
-  <meta property="og:description" content="30 Ocak 2027 · Via Event Davet Evi, Keçiören / Ankara" />
+  <meta property="og:description" content="30 Ocak 2027 · 13.00 · Via Event Davet Evi, Keçiören / Ankara" />
   <style>
     :root {
       --bg: #f6efe9;
@@ -72,7 +72,7 @@
       100% { transform: translate3d(-16px, 20px, -20px) scale(0.96); }
     }
 
-    /* 3D Uçan Balonlar Katmanı */
+    /* Hafif Renkli Dilek Balonları Katmanı */
     .balloon-layer {
       position: fixed;
       inset: 0;
@@ -83,37 +83,49 @@
     }
     .balloon {
       position: absolute;
-      bottom: -140px;
+      bottom: -150px;
       width: var(--size, 64px);
       height: calc(var(--size, 64px) * 1.18);
       border-radius: 50% 50% 46% 46%;
       transform-style: preserve-3d;
       background:
-        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.28) 22%, transparent 45%),
-        radial-gradient(circle at 65% 78%, rgba(54, 46, 43, 0.22), transparent 62%),
-        var(--color, #e8c7be);
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.22) 24%, transparent 48%),
+        radial-gradient(circle at 68% 80%, rgba(54, 46, 43, 0.16), transparent 65%),
+        var(--color, rgba(232, 198, 190, 0.52));
       box-shadow:
-        inset -10px -14px 24px rgba(54, 46, 43, 0.18),
-        0 18px 34px rgba(54, 46, 43, 0.12);
-      animation: balloonRise var(--dur, 12s) ease-in forwards;
+        inset -10px -14px 24px rgba(54, 46, 43, 0.12),
+        0 0 26px var(--glow, rgba(246, 224, 198, 0.35)),
+        0 16px 32px rgba(54, 46, 43, 0.08);
+      animation: balloonRise var(--dur, 14s) ease-in forwards;
       opacity: 0;
+    }
+    .balloon::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 9px;
+      height: 6px;
+      transform: translateX(-50%);
+      border-radius: 2px;
+      background: var(--color, rgba(232, 198, 190, 0.65));
     }
     .balloon::after {
       content: "";
       position: absolute;
       left: 50%;
-      top: 99%;
-      width: 1.5px;
-      height: 68px;
+      top: 100%;
+      width: 1.2px;
+      height: 64px;
       transform: translateX(-50%);
-      background: linear-gradient(to bottom, rgba(166, 124, 104, 0.55), transparent);
+      background: linear-gradient(to bottom, rgba(166, 124, 104, 0.38), transparent);
     }
     @keyframes balloonRise {
-      0% { opacity: 0; transform: translate3d(0, 0, -80px) rotateY(-12deg) scale(0.86); }
-      12% { opacity: 0.88; }
-      50% { transform: translate3d(var(--drift, 28px), -55vh, 45px) rotateY(14deg) scale(1); }
-      88% { opacity: 0.78; }
-      100% { opacity: 0; transform: translate3d(calc(var(--drift, 28px) * -0.6), -122vh, 20px) rotateY(-8deg) scale(0.95); }
+      0% { opacity: 0; transform: translate3d(0, 0, -80px) rotateY(-10deg) scale(0.84); }
+      14% { opacity: var(--alpha, 0.52); }
+      50% { transform: translate3d(var(--drift, 26px), -55vh, 45px) rotateY(12deg) scale(1); }
+      88% { opacity: calc(var(--alpha, 0.52) * 0.8); }
+      100% { opacity: 0; transform: translate3d(calc(var(--drift, 26px) * -0.6), -122vh, 20px) rotateY(-8deg) scale(0.95); }
     }
 
     /* Yumuşak Işık Süzmesi */
@@ -259,7 +271,7 @@
     <div class="card">
       <div class="tag">Davetlisiniz</div>
       <h1>Afra &amp; Arif</h1>
-      <p class="sub">Söz Törenimiz · 30 Ocak 2027</p>
+      <p class="sub">Söz Törenimiz · 30 Ocak 2027 · 13.00</p>
       <button class="btn" type="button" onclick="openInvite()">Davetiyeyi Aç</button>
     </div>
   </section>
@@ -271,14 +283,14 @@
       <p class="sub">Bu özel günümüzü sizinle paylaşmaktan mutluluk duyarız.</p>
 
       <div class="meta">
-        <div><strong>Tarih:</strong> 30 Ocak 2027</div>
+        <div><strong>Tarih:</strong> 30 Ocak 2027 · 13.00</div>
         <div><strong>Mekan:</strong> Via Event Davet Evi</div>
         <div><strong>Adres:</strong> Yükseltepe Mahallesi, 1572. Caddesi No: 29, Keçiören / Ankara</div>
       </div>
 
       <div class="actions">
         <a class="link-btn" target="_blank" rel="noopener"
-           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Afra+%26+Arif+S%C3%B6z+T%C3%B6reni&dates=20270130T160000/20270130T210000&location=Via+Event+Davet+Evi,+Y%C3%BCkseltepe+Mah.+1572.+Cd.+No:29,+Ke%C3%A7i%C3%B6ren,+Ankara">
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Afra+%26+Arif+S%C3%B6z+T%C3%B6reni&dates=20270130T100000/20270130T150000&location=Via+Event+Davet+Evi,+Y%C3%BCkseltepe+Mah.+1572.+Cd.+No:29,+Ke%C3%A7i%C3%B6ren,+Ankara">
           Takvime Ekle
         </a>
         <a class="link-btn" target="_blank" rel="noopener"
@@ -311,7 +323,7 @@
 
   <noscript>
     <div style="padding:24px;text-align:center;font-family:Georgia,serif;">
-      Afra &amp; Arif — Söz Davetiyesi · 30 Ocak 2027 · Via Event Davet Evi, Keçiören / Ankara
+      Afra &amp; Arif — Söz Davetiyesi · 30 Ocak 2027 · 13.00 · Via Event Davet Evi, Keçiören / Ankara
     </div>
   </noscript>
 
@@ -325,39 +337,55 @@
     let balloonTimer = null;
     let isPlaying = false;
 
-    const balloonPalette = ["#e8c6be", "#d8c7e0", "#f3e2c7", "#ffffff", "#dfb2a8"];
+    // Hafif renkli dilek balonları paleti
+    const wishBalloonPalette = [
+      { color: "rgba(245, 224, 194, 0.56)", glow: "rgba(245, 224, 194, 0.35)" }, // Şampanya / altın
+      { color: "rgba(235, 198, 196, 0.54)", glow: "rgba(235, 198, 196, 0.32)" }, // Toz pembe
+      { color: "rgba(214, 198, 226, 0.52)", glow: "rgba(214, 198, 226, 0.32)" }, // Soft lila
+      { color: "rgba(255, 251, 246, 0.62)", glow: "rgba(255, 250, 240, 0.42)" }, // Fildişi
+      { color: "rgba(222, 192, 174, 0.50)", glow: "rgba(222, 192, 174, 0.28)" }  // Sıcak karamel
+    ];
 
-    function createBalloon() {
+    function createBalloon(soft = true) {
       const b = document.createElement("div");
       b.className = "balloon";
-      const size = 44 + Math.random() * 44;
-      const dur = 9.5 + Math.random() * 6.5;
-      const drift = (Math.random() > 0.5 ? 1 : -1) * (24 + Math.random() * 46);
-      const color = balloonPalette[Math.floor(Math.random() * balloonPalette.length)];
+      const size = 40 + Math.random() * 42;
+      const dur = 11.5 + Math.random() * 7.5;
+      const drift = (Math.random() > 0.5 ? 1 : -1) * (20 + Math.random() * 42);
+      const tone = wishBalloonPalette[Math.floor(Math.random() * wishBalloonPalette.length)];
+      const alpha = soft ? (0.34 + Math.random() * 0.16) : (0.52 + Math.random() * 0.22);
 
-      b.style.left = (4 + Math.random() * 92) + "%";
+      b.style.left = (3 + Math.random() * 94) + "%";
       b.style.setProperty("--size", size + "px");
       b.style.setProperty("--dur", dur + "s");
       b.style.setProperty("--drift", drift + "px");
-      b.style.setProperty("--color", color);
+      b.style.setProperty("--color", tone.color);
+      b.style.setProperty("--glow", tone.glow);
+      b.style.setProperty("--alpha", alpha.toFixed(2));
 
       balloonLayer.appendChild(b);
       setTimeout(() => b.remove(), dur * 1000 + 300);
     }
 
-    function startBalloons() {
+    function startBalloons(intense = false) {
       clearInterval(balloonTimer);
-      for (let i = 0; i < 8; i++) {
-        setTimeout(createBalloon, i * 260);
+      const initialCount = intense ? 10 : 5;
+      for (let i = 0; i < initialCount; i++) {
+        setTimeout(() => createBalloon(!intense), i * 240);
       }
-      balloonTimer = setInterval(createBalloon, 1150);
+      balloonTimer = setInterval(() => createBalloon(!intense), intense ? 1050 : 2100);
     }
 
-    const weddingSequence = [
-      { pad: [261.63, 329.63, 392.00], bass: 130.81, notes: [523.25, 493.88, 392.00, 440.00, 392.00, 329.63], stepMs: 760 },
-      { pad: [220.00, 261.63, 329.63], bass: 110.00, notes: [440.00, 392.00, 329.63, 392.00, 329.63, 261.63], stepMs: 760 },
-      { pad: [174.61, 220.00, 261.63], bass: 87.31,  notes: [349.23, 329.63, 261.63, 329.63, 293.66, 261.63], stepMs: 760 },
-      { pad: [196.00, 246.94, 392.00], bass: 98.00,  notes: [392.00, 329.63, 293.66, 329.63, 261.63, 246.94], stepMs: 820 }
+    // Davetiyelerde en çok tercih edilen çizgi: Pachelbel Canon in D esintili yumuşak piyano & yaylı yürüyüşü (Hz)
+    const canonSequence = [
+      { pad: [293.66, 369.99, 440.00], bass: 146.83, notes: [587.33, 554.37, 440.00, 493.88, 440.00, 369.99], stepMs: 740 }, // D
+      { pad: [220.00, 277.18, 329.63], bass: 110.00, notes: [440.00, 415.30, 329.63, 369.99, 329.63, 277.18], stepMs: 740 }, // A
+      { pad: [246.94, 293.66, 369.99], bass: 123.47, notes: [369.99, 329.63, 293.66, 329.63, 369.99, 440.00], stepMs: 740 }, // Bm
+      { pad: [185.00, 220.00, 277.18], bass: 92.50,  notes: [329.63, 293.66, 277.18, 293.66, 329.63, 369.99], stepMs: 740 }, // F#m
+      { pad: [196.00, 246.94, 293.66], bass: 98.00,  notes: [293.66, 246.94, 220.00, 246.94, 293.66, 329.63], stepMs: 740 }, // G
+      { pad: [146.83, 220.00, 293.66], bass: 73.42,  notes: [220.00, 246.94, 293.66, 329.63, 369.99, 440.00], stepMs: 740 }, // D
+      { pad: [196.00, 246.94, 392.00], bass: 98.00,  notes: [392.00, 369.99, 329.63, 293.66, 329.63, 369.99], stepMs: 740 }, // G
+      { pad: [220.00, 277.18, 329.63], bass: 110.00, notes: [329.63, 369.99, 440.00, 493.88, 554.37, 587.33], stepMs: 780 }  // A -> D
     ];
 
     function initAudio() {
@@ -366,7 +394,7 @@
       audioCtx = new AudioContextClass();
 
       const delay = audioCtx.createDelay(1.2);
-      delay.delayTime.value = 0.42;
+      delay.delayTime.value = 0.44;
 
       const feedback = audioCtx.createGain();
       feedback.gain.value = 0.34;
@@ -375,7 +403,7 @@
       wet.gain.value = 0.30;
 
       const master = audioCtx.createGain();
-      master.gain.value = 0.36;
+      master.gain.value = 0.35;
 
       delay.connect(feedback);
       feedback.connect(delay);
@@ -386,18 +414,18 @@
       audioCtx._master = master;
     }
 
-    function playStringPad(freqs, duration = 4.6) {
+    function playStringPad(freqs, duration = 4.8) {
       if (!audioCtx || !audioCtx._master) return;
       const now = audioCtx.currentTime;
 
       freqs.forEach((freq) => {
         const filter = audioCtx.createBiquadFilter();
         filter.type = "lowpass";
-        filter.frequency.setValueAtTime(920, now);
+        filter.frequency.setValueAtTime(900, now);
 
         const env = audioCtx.createGain();
         env.gain.setValueAtTime(0.0001, now);
-        env.gain.linearRampToValueAtTime(0.035, now + 1.3);
+        env.gain.linearRampToValueAtTime(0.032, now + 1.3);
         env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
         const osc = audioCtx.createOscillator();
@@ -419,136 +447,9 @@
 
       const filter = audioCtx.createBiquadFilter();
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(1280, now);
+      filter.frequency.setValueAtTime(1260, now);
       filter.frequency.exponentialRampToValueAtTime(340, now + duration);
 
       const env = audioCtx.createGain();
       env.gain.setValueAtTime(0.0001, now);
-      env.gain.linearRampToValueAtTime(velocity, now + 0.06);
-      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-      const osc1 = audioCtx.createOscillator();
-      osc1.type = "triangle";
-      osc1.frequency.setValueAtTime(freq, now);
-
-      const osc2 = audioCtx.createOscillator();
-      osc2.type = "sine";
-      osc2.frequency.setValueAtTime(freq * 2, now);
-
-      const harm = audioCtx.createGain();
-      harm.gain.setValueAtTime(0.09, now);
-      harm.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
-
-      osc1.connect(filter);
-      osc2.connect(harm);
-      harm.connect(filter);
-      filter.connect(env);
-      env.connect(audioCtx._master);
-
-      osc1.start(now);
-      osc2.start(now);
-      osc1.stop(now + duration + 0.06);
-      osc2.stop(now + duration + 0.06);
-    }
-
-    function playStep(barIdx = 0, noteIdx = 0) {
-      if (!isPlaying) return;
-      const bar = weddingSequence[barIdx % weddingSequence.length];
-
-      if (noteIdx === 0) {
-        playStringPad(bar.pad, (bar.stepMs * bar.notes.length) / 1000 + 0.7);
-        playPianoVoice(bar.bass, 4.4, 0.095);
-      }
-
-      playPianoVoice(bar.notes[noteIdx], 3.1, 0.095);
-
-      const nextNote = noteIdx + 1;
-      const nextBar = nextNote >= bar.notes.length ? barIdx + 1 : barIdx;
-      const wrappedNote = nextNote >= bar.notes.length ? 0 : nextNote;
-
-      musicTimer = setTimeout(() => playStep(nextBar, wrappedNote), bar.stepMs);
-    }
-
-    async function startSound() {
-      initAudio();
-      if (audioCtx.state === "suspended") {
-        await audioCtx.resume();
-      }
-      clearTimeout(musicTimer);
-      isPlaying = true;
-      musicBtn.textContent = "🔊 Ses Kapat";
-      playStep(0, 0);
-    }
-
-    function stopSound() {
-      isPlaying = false;
-      clearTimeout(musicTimer);
-      musicBtn.textContent = "🔇 Ses Aç";
-    }
-
-    function toggleSound() {
-      if (isPlaying) stopSound();
-      else startSound();
-    }
-
-    function openInvite() {
-      document.getElementById("cover").classList.add("hidden");
-      document.getElementById("invite").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      startBalloons();
-      startSound();
-    }
-
-    const targetDate = new Date("2027-01-30T19:00:00+03:00").getTime();
-    function updateCountdown() {
-      const diff = Math.max(0, targetDate - Date.now());
-      document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-      document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    const STORAGE_KEY = "lcv_afra_arif_2027";
-    const form = document.getElementById("rsvpForm");
-    const statusMsg = document.getElementById("statusMsg");
-
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      statusMsg.textContent = "Bu cihazdaki son kaydınız: " + saved;
-    }
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const payload = {
-        name: document.getElementById("fullName").value.trim(),
-        attendance: document.getElementById("attendance").value,
-        guests: document.getElementById("guestCount").value,
-        note: document.getElementById("note").value.trim(),
-        submittedAt: new Date().toISOString()
-      };
-      const summary = `${payload.name} — ${payload.attendance} (${payload.guests} kişi)`;
-      localStorage.setItem(STORAGE_KEY, summary);
-
-      if (SHEETS_WEBHOOK_URL) {
-        try {
-          await fetch(SHEETS_WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          statusMsg.textContent = "Teşekkürler, yanıtınız kaydedildi: " + summary;
-          return;
-        } catch (err) {
-          statusMsg.textContent = "Bağlantı hatası oluştu; yanıt bu cihazda saklandı.";
-          return;
-        }
-      }
-
-      statusMsg.textContent = "Yanıtınız kaydedildi: " + summary;
-    });
-  </script>
-</body>
-</html>
+      env.gain
