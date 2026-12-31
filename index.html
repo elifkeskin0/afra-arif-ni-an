@@ -62,9 +62,46 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* Davetiye açılış perdesi */
+    #envelope-overlay {
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+
+    #envelope-overlay.is-open {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-sage/20 selection:text-ink overflow-x-hidden">
+  <!-- Davetiyeyi Aç Karşılama Ekranı -->
+  <div
+    id="envelope-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="envelope-title"
+    class="fixed inset-0 z-50 flex items-center justify-center px-4 bg-paper/95 backdrop-blur-md"
+  >
+    <div class="paper-card w-full max-w-md rounded-3xl border border-borderSoft px-7 py-11 sm:px-10 text-center space-y-6">
+      <p class="uppercase tracking-[0.26em] text-[11px] text-muted">Söz Davetiyesi</p>
+      <h2 id="envelope-title" class="font-serif text-4xl sm:text-5xl text-ink leading-tight">
+        Afra <span class="italic text-gold">&amp;</span> Arif
+      </h2>
+      <p class="text-xs sm:text-sm tracking-[0.16em] uppercase text-muted">
+        30.01.2027 • 13:00
+      </p>
+      <button
+        type="button"
+        id="open-invitation-btn"
+        class="w-full py-3.5 px-7 rounded-full bg-sage text-white text-sm font-medium tracking-wide hover:bg-sageDark transition-colors shadow-sm cursor-pointer"
+      >
+        Davetiyeyi Aç
+      </button>
+    </div>
+  </div>
+
   <!-- Top subtle navigation -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-paper/85 border-b border-borderSoft/80">
     <nav class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between text-xs sm:text-sm">
@@ -86,25 +123,45 @@
       id="hero"
       class="paper-card rounded-3xl border border-borderSoft px-6 py-12 sm:px-14 sm:py-20 text-center relative overflow-hidden"
     >
-      <!-- Top Botanical SVG Accent -->
+      <!-- Top Botanical Flower Accent -->
       <svg
-        class="w-36 sm:w-48 h-auto mx-auto text-sage/75 mb-6"
-        viewBox="0 0 240 64"
+        class="w-36 sm:w-48 h-auto mx-auto text-sage/80 mb-6"
+        viewBox="0 0 240 84"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
+        <!-- Left & right stems -->
         <path
-          d="M20 46C65 24 105 22 120 34C135 22 175 24 220 46"
+          d="M22 58C56 46 84 43 102 45"
           stroke="currentColor"
           stroke-width="1.1"
           stroke-linecap="round"
         />
-        <ellipse cx="64" cy="30" rx="11" ry="4.5" transform="rotate(-22 64 30)" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9" />
-        <ellipse cx="92" cy="24" rx="10" ry="4" transform="rotate(-12 92 24)" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9" />
-        <ellipse cx="176" cy="30" rx="11" ry="4.5" transform="rotate(22 176 30)" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9" />
-        <ellipse cx="148" cy="24" rx="10" ry="4" transform="rotate(12 148 24)" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9" />
-        <circle cx="120" cy="34" r="4" fill="#B89B6A" fill-opacity="0.65" />
+        <path
+          d="M218 58C184 46 156 43 138 45"
+          stroke="currentColor"
+          stroke-width="1.1"
+          stroke-linecap="round"
+        />
+        <!-- Side leaves -->
+        <ellipse cx="56" cy="48" rx="11" ry="4.5" transform="rotate(-18 56 48)" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="0.9" />
+        <ellipse cx="82" cy="41" rx="9.5" ry="3.8" transform="rotate(-10 82 41)" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="0.9" />
+        <ellipse cx="184" cy="48" rx="11" ry="4.5" transform="rotate(18 184 48)" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="0.9" />
+        <ellipse cx="158" cy="41" rx="9.5" ry="3.8" transform="rotate(10 158 41)" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="0.9" />
+        <!-- Center botanical flower petals -->
+        <g transform="translate(120 42)">
+          <ellipse cx="0" cy="-18" rx="7.5" ry="13" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1" />
+          <ellipse cx="0" cy="18" rx="7.5" ry="13" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1" />
+          <ellipse cx="-18" cy="0" rx="13" ry="7.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1" />
+          <ellipse cx="18" cy="0" rx="13" ry="7.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1" />
+          <ellipse cx="-13" cy="-13" rx="7" ry="11.5" transform="rotate(-45 -13 -13)" fill="#B89B6A" fill-opacity="0.18" stroke="#B89B6A" stroke-width="0.95" />
+          <ellipse cx="13" cy="-13" rx="7" ry="11.5" transform="rotate(45 13 -13)" fill="#B89B6A" fill-opacity="0.18" stroke="#B89B6A" stroke-width="0.95" />
+          <ellipse cx="-13" cy="13" rx="7" ry="11.5" transform="rotate(45 -13 13)" fill="#B89B6A" fill-opacity="0.18" stroke="#B89B6A" stroke-width="0.95" />
+          <ellipse cx="13" cy="13" rx="7" ry="11.5" transform="rotate(-45 13 13)" fill="#B89B6A" fill-opacity="0.18" stroke="#B89B6A" stroke-width="0.95" />
+          <circle cx="0" cy="0" r="6.5" fill="#FAF7F2" stroke="#B89B6A" stroke-width="1.2" />
+          <circle cx="0" cy="0" r="2.6" fill="#B89B6A" />
+        </g>
       </svg>
 
       <p class="uppercase tracking-[0.28em] text-[11px] sm:text-xs text-muted mb-4">
@@ -119,6 +176,8 @@
         <span>30.01.2027</span>
         <span class="text-gold">•</span>
         <span>Cumartesi</span>
+        <span class="text-gold">•</span>
+        <span>13:00</span>
       </div>
 
       <p class="mt-8 max-w-xl mx-auto text-sm sm:text-base text-muted leading-relaxed">
@@ -158,7 +217,7 @@
       </div>
 
       <p class="font-serif italic text-xl sm:text-2xl text-ink/90 leading-relaxed max-w-xl mx-auto">
-        “İki kalbin aynı ritimde attığı bu özel günde; dualarınız, gülümsemeniz ve varlığınız mutluluğumuzu taçlandıracak.”
+        “Söz törenimizde sizi de aramızda görmekten mutluluk duyarız.”
       </p>
     </section>
 
@@ -169,7 +228,7 @@
         <h2 class="font-serif text-3xl sm:text-4xl text-ink">Tören Detayları</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="paper-card rounded-2xl border border-borderSoft p-6 text-center">
           <p class="text-xs uppercase tracking-widest text-muted mb-2">Tarih</p>
           <p class="font-serif text-2xl text-ink">30.01.2027</p>
@@ -180,12 +239,6 @@
           <p class="text-xs uppercase tracking-widest text-muted mb-2">Saat</p>
           <p class="font-serif text-2xl text-ink">13:00</p>
           <p class="text-xs text-muted mt-1">Söz &amp; İkram Töreni</p>
-        </div>
-
-        <div class="paper-card rounded-2xl border border-borderSoft p-6 text-center">
-          <p class="text-xs uppercase tracking-widest text-muted mb-2">Kıyafet Kodu</p>
-          <p class="font-serif text-2xl text-ink">Zarif Şıklık</p>
-          <p class="text-xs text-muted mt-1">Krem &amp; Doğal Tonlar</p>
         </div>
       </div>
 
@@ -247,32 +300,32 @@
       </div>
     </section>
 
-    <!-- RSVP Form Section -->
+    <!-- LCV Section -->
     <section id="lcv" class="reveal paper-card rounded-3xl border border-borderSoft px-6 py-10 sm:px-12 sm:py-14">
-      <div class="text-center max-w-lg mx-auto mb-8">
+      <div class="text-center mb-7">
         <p class="uppercase tracking-[0.22em] text-xs text-gold mb-2">Katılım Bildirimi</p>
         <h2 class="font-serif text-3xl sm:text-4xl text-ink">LCV</h2>
-        <p class="text-sm text-muted mt-2">
-          Afra &amp; Arif’in söz törenine katılım durumunuzu aşağıdan paylaşabilirsiniz.
+        <p class="text-sm text-muted mt-2 max-w-md mx-auto">
+          Hazırlıklarımızı en güzel şekilde tamamlayabilmemiz için katılım durumunuzu paylaşır mısınız?
         </p>
       </div>
 
-      <form id="rsvp-form" class="max-w-xl mx-auto space-y-5" novalidate>
+      <form id="rsvp-form" class="max-w-xl mx-auto space-y-4">
         <div>
           <label for="guest-name" class="block text-xs uppercase tracking-wider text-muted mb-2">
-            Ad Soyad *
+            Ad Soyad
           </label>
           <input
-            type="text"
             id="guest-name"
             name="guestName"
+            type="text"
             required
-            placeholder="Örn. Zeynep Demir"
+            placeholder="Adınız ve soyadınız"
             class="w-full rounded-2xl border border-borderSoft bg-white/90 px-4 py-3.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-sage/40"
           />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label for="attendance" class="block text-xs uppercase tracking-wider text-muted mb-2">
               Katılım Durumu
@@ -282,9 +335,8 @@
               name="attendance"
               class="w-full rounded-2xl border border-borderSoft bg-white/90 px-4 py-3.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40"
             >
-              <option value="Evet, katılacağım">Evet, seve seve katılacağım</option>
-              <option value="Maalesef katılamayacağım">Maalesef katılamayacağım</option>
-              <option value="Henüz net değil">Henüz net değil</option>
+              <option value="Evet">Evet</option>
+              <option value="Hayır">Hayır</option>
             </select>
           </div>
 
@@ -301,6 +353,29 @@
               <option value="2" selected>2 Kişi</option>
               <option value="3">3 Kişi</option>
               <option value="4">4 Kişi</option>
+              <option value="5">5 Kişi</option>
+              <option value="6">6 Kişi</option>
+              <option value="7">7 Kişi</option>
+              <option value="8">8 Kişi</option>
+              <option value="9">9 Kişi</option>
+              <option value="10">10 Kişi</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="children-count" class="block text-xs uppercase tracking-wider text-muted mb-2">
+              Çocuk Sayısı
+            </label>
+            <select
+              id="children-count"
+              name="childrenCount"
+              class="w-full rounded-2xl border border-borderSoft bg-white/90 px-4 py-3.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40"
+            >
+              <option value="0" selected>0 Çocuk</option>
+              <option value="1">1 Çocuk</option>
+              <option value="2">2 Çocuk</option>
+              <option value="3">3 Çocuk</option>
+              <option value="4">4 Çocuk</option>
             </select>
           </div>
         </div>
@@ -368,6 +443,22 @@
     (function () {
       'use strict';
 
+      // 0. Davetiyeyi Aç Perdesi Kontrolü
+      const envelopeOverlay = document.getElementById('envelope-overlay');
+      const openInvitationBtn = document.getElementById('open-invitation-btn');
+
+      if (envelopeOverlay && openInvitationBtn) {
+        document.body.classList.add('overflow-hidden');
+
+        openInvitationBtn.addEventListener('click', function () {
+          envelopeOverlay.classList.add('is-open');
+          document.body.classList.remove('overflow-hidden');
+          setTimeout(function () {
+            envelopeOverlay.remove();
+          }, 700);
+        });
+      }
+
       // 1. Countdown Timer to 30 January 2027, 13:00
       const targetDate = new Date('2027-01-30T13:00:00+03:00').getTime();
       const elDays = document.getElementById('cd-days');
@@ -425,6 +516,7 @@
       });
 
       // 3. Kız Tarafı RSVP Form Submission with localStorage & Share Summary
+      const WHATSAPP_PHONE = ''; // Örnek: '905551234567' (boş bırakılırsa kişi seçtirir)
       const rsvpForm = document.getElementById('rsvp-form');
       const feedbackBox = document.getElementById('rsvp-feedback');
       const feedbackTitle = document.getElementById('rsvp-feedback-title');
@@ -468,6 +560,7 @@
         const nameInput = document.getElementById('guest-name');
         const attendanceInput = document.getElementById('attendance');
         const countInput = document.getElementById('guests-count');
+        const childrenInput = document.getElementById('children-count');
         const noteInput = document.getElementById('guest-note');
 
         const guestName = nameInput.value.trim();
@@ -484,6 +577,7 @@
 
         const statusText = attendanceInput.value;
         const countText = countInput.value;
+        const childrenText = childrenInput.value;
         const noteText = noteInput.value.trim();
 
         const record = {
@@ -492,6 +586,7 @@
           guestName: guestName,
           attendance: statusText,
           guestsCount: countText,
+          childrenCount: childrenText,
           note: noteText,
           event: 'Afra & Arif Söz Davetiyesi (30.01.2027)',
           savedAt: new Date().toISOString(),
@@ -512,7 +607,9 @@
           statusText +
           ' | ' +
           countText +
-          ' kişi' +
+          ' kişi | ' +
+          childrenText +
+          ' çocuk' +
           (noteText ? ' | Not: ' + noteText : '');
 
         feedbackTitle.textContent = 'Teşekkür ederiz, ' + guestName + '!';
@@ -521,9 +618,12 @@
           statusText +
           ' • Kişi sayısı: ' +
           countText +
-          (noteText ? ' • Notunuz: “' + noteText + '”' : '');
-
-        whatsappLink.href = 'https://wa.me/?text=' + encodeURIComponent(latestSummary);
+          ' • Çocuk sayısı: ' +
+          childrenText +
+          (noteText ? ' • Not: ' + noteText : '');
+        whatsappLink.href = WHATSAPP_PHONE
+          ? 'https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(latestSummary)
+          : 'https://wa.me/?text=' + encodeURIComponent(latestSummary);
         whatsappLink.classList.remove('hidden');
         copyRsvpBtn.classList.remove('hidden');
 
