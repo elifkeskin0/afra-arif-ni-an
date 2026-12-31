@@ -397,7 +397,7 @@
           type="submit"
           class="w-full py-4 rounded-full bg-sage text-white text-sm font-medium tracking-wide hover:bg-sageDark transition-colors cursor-pointer"
         >
-          LCV Yanıtını Gönder
+          LCV Yanıtını WhatsApp ile Gönder
         </button>
       </form>
 
@@ -413,15 +413,6 @@
           <p id="rsvp-feedback-detail" class="text-sm text-muted"></p>
         </div>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
-          <a
-            id="whatsapp-rsvp-link"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-sage text-white text-xs sm:text-sm font-medium hover:bg-sageDark transition-colors"
-          >
-            WhatsApp ile Gönder
-          </a>
           <button
             type="button"
             id="copy-rsvp-btn"
@@ -516,12 +507,11 @@
       });
 
       // 3. Kız Tarafı RSVP Form Submission with localStorage & Share Summary
-      const WHATSAPP_PHONE = ''; // Örnek: '905551234567' (boş bırakılırsa kişi seçtirir)
+      const WHATSAPP_PHONE = '905452140785'; // LCV yanıtlarının gönderileceği WhatsApp numarası
       const rsvpForm = document.getElementById('rsvp-form');
       const feedbackBox = document.getElementById('rsvp-feedback');
       const feedbackTitle = document.getElementById('rsvp-feedback-title');
       const feedbackDetail = document.getElementById('rsvp-feedback-detail');
-      const whatsappLink = document.getElementById('whatsapp-rsvp-link');
       const copyRsvpBtn = document.getElementById('copy-rsvp-btn');
       let latestSummary = '';
 
@@ -569,7 +559,6 @@
         if (!guestName) {
           feedbackTitle.textContent = 'Lütfen Ad Soyad Girin';
           feedbackDetail.textContent = 'LCV yanıtınızı kaydedebilmemiz için isminizi yazmanız yeterlidir.';
-          whatsappLink.classList.add('hidden');
           copyRsvpBtn.classList.add('hidden');
           nameInput.focus();
           return;
@@ -621,10 +610,16 @@
           ' • Çocuk sayısı: ' +
           childrenText +
           (noteText ? ' • Not: ' + noteText : '');
-        whatsappLink.href = WHATSAPP_PHONE
+
+        const whatsappUrl = WHATSAPP_PHONE
           ? 'https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(latestSummary)
           : 'https://wa.me/?text=' + encodeURIComponent(latestSummary);
-        whatsappLink.classList.remove('hidden');
+
+        const shareWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        if (!shareWindow) {
+          window.location.href = whatsappUrl;
+        }
+
         copyRsvpBtn.classList.remove('hidden');
 
         rsvpForm.reset();
