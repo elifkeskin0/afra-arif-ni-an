@@ -9,12 +9,12 @@
   <style>
     :root {
       --bg: #f6efe9;
-      --card: rgba(255, 252, 249, 0.88);
+      --card: rgba(255, 252, 249, 0.84);
       --text: #362e2b;
       --muted: #786a64;
       --accent: #a67c68;
       --accent-dark: #8c6350;
-      --border: rgba(226, 211, 202, 0.85);
+      --border: rgba(226, 211, 202, 0.9);
     }
     * { box-sizing: border-box; }
     body {
@@ -23,40 +23,98 @@
       font-family: Georgia, "Times New Roman", serif;
       color: var(--text);
       line-height: 1.65;
-      background-color: var(--bg);
+      background: linear-gradient(135deg, #f8efe9 0%, #f3e8e2 48%, #efe9f2 100%);
       position: relative;
       overflow-x: hidden;
-      background-image:
-        radial-gradient(ellipse 65% 55% at 10% 10%, rgba(235, 198, 192, 0.55), transparent 65%),
-        radial-gradient(ellipse 60% 50% at 90% 15%, rgba(255, 244, 224, 0.85), transparent 65%),
-        radial-gradient(ellipse 70% 55% at 85% 90%, rgba(212, 198, 222, 0.45), transparent 65%),
-        radial-gradient(ellipse 55% 45% at 15% 88%, rgba(224, 198, 178, 0.45), transparent 65%),
-        repeating-linear-gradient(0deg, rgba(166, 124, 104, 0.03) 0px, rgba(166, 124, 104, 0.03) 1px, transparent 1px, transparent 4px),
-        repeating-linear-gradient(90deg, rgba(166, 124, 104, 0.025) 0px, rgba(166, 124, 104, 0.025) 1px, transparent 1px, transparent 4px);
-      background-attachment: fixed;
     }
+
+    /* 3D Soft Işıklı Arka Plan Katmanı */
+    .bg-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      perspective: 900px;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      animation: float3d 18s ease-in-out infinite alternate;
+      box-shadow: inset -18px -22px 45px rgba(166, 124, 104, 0.14),
+                  inset 14px 18px 36px rgba(255, 255, 255, 0.85),
+                  0 28px 60px rgba(166, 124, 104, 0.12);
+    }
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -60px;
+      left: -70px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(235, 198, 192, 0.52) 55%, rgba(214, 174, 168, 0.18) 100%);
+      animation-duration: 16s;
+    }
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      bottom: -40px;
+      right: -50px;
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95), rgba(212, 196, 224, 0.55) 58%, rgba(190, 172, 206, 0.18) 100%);
+      animation-duration: 20s;
+      animation-delay: -4s;
+    }
+    .orb-3 {
+      width: 190px;
+      height: 190px;
+      top: 18%;
+      right: 12%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 252, 245, 0.95), rgba(246, 224, 198, 0.55) 60%, rgba(216, 184, 152, 0.16) 100%);
+      animation-duration: 14s;
+      animation-delay: -2s;
+    }
+    .orb-4 {
+      width: 150px;
+      height: 150px;
+      bottom: 22%;
+      left: 10%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), rgba(232, 208, 198, 0.48) 62%, rgba(200, 166, 152, 0.14) 100%);
+      animation-duration: 17s;
+      animation-delay: -6s;
+    }
+    @keyframes float3d {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(22px, -18px, 40px) scale(1.06); }
+      100% { transform: translate3d(-16px, 20px, -20px) scale(0.96); }
+    }
+
+    /* Yumuşak Işık Süzmesi */
+    .light-beam {
+      position: fixed;
+      inset: -25%;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(120deg, transparent 28%, rgba(255, 251, 244, 0.5) 48%, transparent 66%);
+      animation: beamSweep 13s ease-in-out infinite alternate;
+    }
+    @keyframes beamSweep {
+      0% { transform: translateX(-8%) translateY(-4%); opacity: 0.4; }
+      100% { transform: translateX(8%) translateY(4%); opacity: 0.9; }
+    }
+
+    /* Hafif Kâğıt / Keten Dokusu */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.42;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+      opacity: 0.34;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(166, 124, 104, 0.035) 0px, rgba(166, 124, 104, 0.035) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(166, 124, 104, 0.03) 0px, rgba(166, 124, 104, 0.03) 1px, transparent 1px, transparent 4px),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
     }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: -20%;
-      pointer-events: none;
-      z-index: 0;
-      background: linear-gradient(125deg, transparent 25%, rgba(255, 250, 240, 0.45) 48%, transparent 68%);
-      animation: lightSweep 14s ease-in-out infinite alternate;
-    }
-    @keyframes lightSweep {
-      0% { transform: translateX(-8%) translateY(-4%); opacity: 0.45; }
-      100% { transform: translateX(8%) translateY(4%); opacity: 0.85; }
-    }
+
     .screen {
       position: relative;
       z-index: 1;
@@ -70,13 +128,15 @@
       width: 100%;
       max-width: 560px;
       background: var(--card);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 42px 28px;
       text-align: center;
-      box-shadow: 0 18px 44px rgba(54, 46, 43, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 24px 55px rgba(54, 46, 43, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
       animation: fadeUp 0.8s ease;
     }
     @keyframes fadeUp {
@@ -133,7 +193,7 @@
       font-family: inherit;
       font-size: 1rem;
       color: var(--text);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
     }
     .status { margin-top: 12px; font-size: 0.95rem; color: var(--accent-dark); min-height: 22px; }
     .music-btn {
@@ -145,17 +205,25 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 999px;
-      padding: 9px 14px;
+      padding: 9px 16px;
       font-family: inherit;
       font-size: 0.9rem;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(54, 46, 43, 0.08);
+      box-shadow: 0 6px 18px rgba(54, 46, 43, 0.1);
     }
     .hidden { display: none; }
   </style>
 </head>
 <body>
-  <button class="music-btn" id="musicBtn" type="button" onclick="togglePiano()">🎹 Piyano</button>
+  <div class="bg-scene" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <div class="light-beam" aria-hidden="true"></div>
+
+  <button class="music-btn" id="musicBtn" type="button" onclick="toggleSound()">🔇 Ses Aç</button>
 
   <section class="screen" id="cover">
     <div class="card">
@@ -216,78 +284,74 @@
     const musicBtn = document.getElementById("musicBtn");
 
     let audioCtx = null;
-    let pianoTimer = null;
+    let musicTimer = null;
     let isPlaying = false;
 
-    // Soft piyano için yumuşak akor + arpej dizisi (Hz)
-    const phrase = [
-      { notes: [261.63, 329.63, 392.0, 493.88], stepMs: 620 }, // Cmaj7
-      { notes: [220.0, 261.63, 329.63, 392.0],  stepMs: 640 }, // Am7
-      { notes: [174.61, 220.0, 261.63, 349.23], stepMs: 620 }, // Fmaj7
-      { notes: [196.0, 246.94, 293.66, 392.0],  stepMs: 680 }  // G6
+    // Söz davetiyesine uygun romantik, yumuşak arpej + piyano melodisi (Hz)
+    const sequence = [
+      { bass: 130.81, melody: [261.63, 329.63, 392.00, 493.88, 392.00, 329.63], stepMs: 560 }, // Cmaj7
+      { bass: 110.00, melody: [220.00, 261.63, 329.63, 392.00, 329.63, 261.63], stepMs: 560 }, // Am7
+      { bass: 87.31,  melody: [174.61, 220.00, 261.63, 349.23, 329.63, 261.63], stepMs: 560 }, // Fmaj7
+      { bass: 98.00,  melody: [196.00, 246.94, 293.66, 392.00, 329.63, 293.66], stepMs: 600 }  // G6
     ];
 
-    function initPianoAudio() {
+    function initAudio() {
       if (audioCtx) return;
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AudioContextClass();
 
-      // Hafif oda/eko etkisi (delay + feedback)
       const delay = audioCtx.createDelay(1.0);
-      delay.delayTime.value = 0.28;
+      delay.delayTime.value = 0.32;
 
       const feedback = audioCtx.createGain();
-      feedback.gain.value = 0.24;
+      feedback.gain.value = 0.28;
 
-      const wetGain = audioCtx.createGain();
-      wetGain.gain.value = 0.22;
+      const wet = audioCtx.createGain();
+      wet.gain.value = 0.25;
 
       const master = audioCtx.createGain();
-      master.gain.value = 0.42;
+      master.gain.value = 0.38;
 
       delay.connect(feedback);
       feedback.connect(delay);
-      delay.connect(wetGain);
-      wetGain.connect(master);
+      delay.connect(wet);
+      wet.connect(master);
       master.connect(audioCtx.destination);
 
-      audioCtx._pianoMaster = master;
+      audioCtx._master = master;
     }
 
-    function playPianoNote(freq, duration = 2.6, velocity = 0.14) {
-      if (!audioCtx || !audioCtx._pianoMaster) return;
+    function playTone(freq, duration = 2.9, velocity = 0.12) {
+      if (!audioCtx || !audioCtx._master) return;
       const now = audioCtx.currentTime;
 
       const filter = audioCtx.createBiquadFilter();
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(1600, now);
-      filter.frequency.exponentialRampToValueAtTime(420, now + duration);
+      filter.frequency.setValueAtTime(1450, now);
+      filter.frequency.exponentialRampToValueAtTime(380, now + duration);
 
       const env = audioCtx.createGain();
       env.gain.setValueAtTime(0.0001, now);
-      env.gain.linearRampToValueAtTime(velocity, now + 0.03);
+      env.gain.linearRampToValueAtTime(velocity, now + 0.04);
       env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-      // Ana piyano tınısı
       const osc1 = audioCtx.createOscillator();
       osc1.type = "triangle";
       osc1.frequency.setValueAtTime(freq, now);
 
-      // İnce harmonik (daha sıcak ve dolgun)
       const osc2 = audioCtx.createOscillator();
       osc2.type = "sine";
       osc2.frequency.setValueAtTime(freq * 2, now);
 
-      const osc2Gain = audioCtx.createGain();
-      osc2Gain.gain.setValueAtTime(0.14, now);
-      osc2Gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+      const harm = audioCtx.createGain();
+      harm.gain.setValueAtTime(0.12, now);
+      harm.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
 
       osc1.connect(filter);
-      osc2.connect(osc2Gain);
-      osc2Gain.connect(filter);
-
+      osc2.connect(harm);
+      harm.connect(filter);
       filter.connect(env);
-      env.connect(audioCtx._pianoMaster);
+      env.connect(audioCtx._master);
 
       osc1.start(now);
       osc2.start(now);
@@ -295,51 +359,48 @@
       osc2.stop(now + duration + 0.05);
     }
 
-    function scheduleNextStep(barIndex = 0, noteIndex = 0) {
+    function playStep(barIdx = 0, noteIdx = 0) {
       if (!isPlaying) return;
-      const bar = phrase[barIndex % phrase.length];
-      const freq = bar.notes[noteIndex % bar.notes.length];
-
-      // Akor başında hafif bas notası ekle
-      if (noteIndex === 0) {
-        playPianoNote(freq * 0.5, 3.6, 0.11);
+      const bar = sequence[barIdx % sequence.length];
+      if (noteIdx === 0) {
+        playTone(bar.bass, 3.8, 0.10);
       }
-      playPianoNote(freq, 2.7, 0.13);
+      playTone(bar.melody[noteIdx], 2.8, 0.11);
 
-      const nextNote = noteIndex + 1;
-      const nextBar = nextNote >= bar.notes.length ? barIndex + 1 : barIndex;
-      const wrappedNote = nextNote >= bar.notes.length ? 0 : nextNote;
+      const nextNote = noteIdx + 1;
+      const nextBar = nextNote >= bar.melody.length ? barIdx + 1 : barIdx;
+      const wrappedNote = nextNote >= bar.melody.length ? 0 : nextNote;
 
-      pianoTimer = setTimeout(() => scheduleNextStep(nextBar, wrappedNote), bar.stepMs);
+      musicTimer = setTimeout(() => playStep(nextBar, wrappedNote), bar.stepMs);
     }
 
-    async function startPiano() {
-      initPianoAudio();
+    async function startSound() {
+      initAudio();
       if (audioCtx.state === "suspended") {
         await audioCtx.resume();
       }
-      clearTimeout(pianoTimer);
+      clearTimeout(musicTimer);
       isPlaying = true;
-      musicBtn.textContent = "🎹 Piyano Açık";
-      scheduleNextStep(0, 0);
+      musicBtn.textContent = "🔊 Ses Kapat";
+      playStep(0, 0);
     }
 
-    function stopPiano() {
+    function stopSound() {
       isPlaying = false;
-      clearTimeout(pianoTimer);
-      musicBtn.textContent = "🔇 Piyano";
+      clearTimeout(musicTimer);
+      musicBtn.textContent = "🔇 Ses Aç";
     }
 
-    function togglePiano() {
-      if (isPlaying) stopPiano();
-      else startPiano();
+    function toggleSound() {
+      if (isPlaying) stopSound();
+      else startSound();
     }
 
     function openInvite() {
       document.getElementById("cover").classList.add("hidden");
       document.getElementById("invite").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
-      startPiano();
+      startSound();
     }
 
     const targetDate = new Date("2027-01-30T19:00:00+03:00").getTime();
