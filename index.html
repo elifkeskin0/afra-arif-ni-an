@@ -8,8 +8,7 @@
   <meta property="og:description" content="30 Ocak 2027 · 13.00 · Via Event Davet Evi, Keçiören / Ankara" />
   <style>
     :root {
-      --bg: #f6efe9;
-      --card: rgba(255, 252, 249, 0.86);
+      --card: rgba(255, 252, 249, 0.84);
       --text: #362e2b;
       --muted: #786a64;
       --accent: #a67c68;
@@ -24,76 +23,20 @@
       color: var(--text);
       line-height: 1.65;
       background:
-        linear-gradient(180deg, rgba(248, 226, 204, 0.88) 0%, rgba(242, 205, 184, 0.78) 46%, rgba(226, 190, 172, 0.86) 100%);
+        radial-gradient(circle at 52% 22%, rgba(255, 243, 214, 0.95) 0%, rgba(244, 198, 166, 0.72) 42%, rgba(196, 152, 138, 0.92) 100%);
       position: relative;
       overflow-x: hidden;
     }
 
-    /* İsteğe bağlı: Depoya kapadokya.jpg yüklersen en arkada yumuşak görünür */
+    /* İsteğe bağlı: Depoya kapadokya.jpg yüklersen arka planda gerçek fotoğraf görünür */
     .cappadocia-photo {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background: url("kapadokya.jpg") center / cover no-repeat;
-      opacity: 0.24;
-      filter: saturate(0.88) contrast(0.95) blur(1px);
-    }
-
-    /* Gün doğumu ufku ve Kapadokya vadi silueti */
-    .cappadocia-horizon {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 24%, rgba(255, 246, 224, 0.92), rgba(244, 194, 166, 0.35) 36%, transparent 66%),
-        linear-gradient(to top, rgba(168, 118, 96, 0.34) 0%, rgba(214, 168, 142, 0.14) 26%, transparent 55%);
-    }
-    .valley-svg {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      height: 28vh;
-      z-index: 0;
-      pointer-events: none;
       opacity: 0.42;
-    }
-
-    /* 3D Soft Işıklı Arka Plan Katmanı */
-    .bg-scene {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-      perspective: 900px;
-    }
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(2px);
-      animation: float3d 18s ease-in-out infinite alternate;
-      box-shadow: inset -18px -22px 45px rgba(166, 124, 104, 0.14),
-                  inset 14px 18px 36px rgba(255, 255, 255, 0.85),
-                  0 28px 60px rgba(166, 124, 104, 0.12);
-    }
-    .orb-1 {
-      width: 340px; height: 340px; top: -60px; left: -70px;
-      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), rgba(235, 198, 192, 0.42) 55%, rgba(214, 174, 168, 0.14) 100%);
-      animation-duration: 16s;
-    }
-    .orb-2 {
-      width: 280px; height: 280px; bottom: -40px; right: -50px;
-      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.92), rgba(212, 196, 224, 0.45) 58%, rgba(190, 172, 206, 0.14) 100%);
-      animation-duration: 20s; animation-delay: -4s;
-    }
-    @keyframes float3d {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(22px, -18px, 40px) scale(1.06); }
-      100% { transform: translate3d(-16px, 20px, -20px) scale(0.96); }
+      filter: saturate(1.05) contrast(1.02);
     }
 
     /* Gerçekçi Kapadokya Sıcak Hava Balonları Katmanı */
@@ -103,59 +46,32 @@
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      perspective: 950px;
     }
     .cap-balloon {
       position: absolute;
-      bottom: -220px;
-      width: var(--size, 96px);
-      height: calc(var(--size, 96px) * 1.38);
-      transform-style: preserve-3d;
-      animation: capRise var(--dur, 18s) ease-in-out forwards;
+      bottom: -240px;
+      width: var(--size, 110px);
+      height: calc(var(--size, 110px) * 1.42);
+      filter:
+        blur(var(--blur, 0px))
+        drop-shadow(0 18px 28px rgba(58, 30, 22, 0.24));
+      animation: capRise var(--dur, 20s) ease-in-out forwards;
       opacity: 0;
-      filter: drop-shadow(0 14px 24px rgba(72, 42, 32, 0.18));
     }
     @keyframes capRise {
       0% {
         opacity: 0;
-        transform: translate3d(0, 0, -70px) rotate(-3deg) scale(0.84);
+        transform: translate3d(0, 0, 0) rotate(-2.5deg) scale(0.9);
       }
-      12% { opacity: var(--alpha, 0.88); }
+      10% { opacity: var(--alpha, 0.92); }
       50% {
-        transform: translate3d(var(--drift, 32px), -54vh, 35px) rotate(2.5deg) scale(1);
+        transform: translate3d(var(--drift, 28px), -54vh, 0) rotate(2.2deg) scale(1);
       }
-      88% { opacity: calc(var(--alpha, 0.88) * 0.85); }
+      88% { opacity: calc(var(--alpha, 0.92) * 0.88); }
       100% {
         opacity: 0;
-        transform: translate3d(calc(var(--drift, 32px) * -0.5), -126vh, 10px) rotate(-2deg) scale(0.92);
+        transform: translate3d(calc(var(--drift, 28px) * -0.45), -128vh, 0) rotate(-1.8deg) scale(0.94);
       }
-    }
-
-    /* Yumuşak Işık Süzmesi */
-    .light-beam {
-      position: fixed;
-      inset: -25%;
-      z-index: 0;
-      pointer-events: none;
-      background: linear-gradient(120deg, transparent 28%, rgba(255, 251, 244, 0.45) 48%, transparent 66%);
-      animation: beamSweep 13s ease-in-out infinite alternate;
-    }
-    @keyframes beamSweep {
-      0% { transform: translateX(-8%) translateY(-4%); opacity: 0.35; }
-      100% { transform: translateX(8%) translateY(4%); opacity: 0.82; }
-    }
-
-    /* Hafif Kâğıt / Keten Dokusu */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.28;
-      background-image:
-        repeating-linear-gradient(0deg, rgba(166, 124, 104, 0.03) 0px, rgba(166, 124, 104, 0.03) 1px, transparent 1px, transparent 4px),
-        repeating-linear-gradient(90deg, rgba(166, 124, 104, 0.025) 0px, rgba(166, 124, 104, 0.025) 1px, transparent 1px, transparent 4px);
     }
 
     .screen {
@@ -171,14 +87,14 @@
       width: 100%;
       max-width: 560px;
       background: var(--card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 42px 28px;
       text-align: center;
       box-shadow:
-        0 24px 55px rgba(54, 46, 43, 0.12),
+        0 24px 55px rgba(54, 46, 43, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 0.92);
       animation: fadeUp 0.8s ease;
     }
@@ -192,7 +108,7 @@
     h3 { font-size: 1.2rem; margin: 24px 0 8px; font-weight: 500; }
     .sub { color: var(--muted); margin: 0 0 18px; }
     .meta {
-      background: rgba(248, 243, 238, 0.82);
+      background: rgba(248, 243, 238, 0.84);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
@@ -224,7 +140,7 @@
       background: rgba(255, 255, 255, 0.88);
     }
     .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 8px; }
-    .box { background: rgba(248, 243, 238, 0.82); border: 1px solid var(--border); border-radius: 12px; padding: 12px 6px; }
+    .box { background: rgba(248, 243, 238, 0.84); border: 1px solid var(--border); border-radius: 12px; padding: 12px 6px; }
     .box span { display: block; font-size: 1.45rem; font-weight: 700; }
     .box small { color: var(--muted); font-size: 0.78rem; }
     form { display: grid; gap: 12px; text-align: left; margin-top: 12px; }
@@ -259,18 +175,7 @@
 </head>
 <body>
   <div class="cappadocia-photo" aria-hidden="true"></div>
-  <div class="cappadocia-horizon" aria-hidden="true"></div>
-  <svg class="valley-svg" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#a67c68" fill-opacity="0.32" d="M0,256 C160,210 290,265 460,224 C630,185 780,255 960,212 C1140,170 1290,230 1440,196 L1440,320 L0,320 Z"></path>
-    <path fill="#7c5646" fill-opacity="0.28" d="M0,285 C220,250 390,295 620,258 C840,222 1080,286 1440,244 L1440,320 L0,320 Z"></path>
-  </svg>
-
-  <div class="bg-scene" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-  </div>
   <div class="balloon-layer" id="balloonLayer" aria-hidden="true"></div>
-  <div class="light-beam" aria-hidden="true"></div>
 
   <button class="music-btn" id="musicBtn" type="button" onclick="toggleSound()">🔇 Ses Aç</button>
 
@@ -333,3 +238,323 @@
       Afra &amp; Arif — Söz Davetiyesi · 30 Ocak 2027 · 13.00 · Via Event Davet Evi, Keçiören / Ankara
     </div>
   </noscript>
+
+  <script>
+    const SHEETS_WEBHOOK_URL = "";
+    const musicBtn = document.getElementById("musicBtn");
+    const balloonLayer = document.getElementById("balloonLayer");
+
+    let audioCtx = null;
+    let musicTimer = null;
+    let balloonTimer = null;
+    let isPlaying = false;
+
+    const balloonThemes = [
+      { id: "t1", dark: "#9e3f28", mid: "#e26a44", light: "#fff0d6", band: "#f7d49c" },
+      { id: "t2", dark: "#8c4a27", mid: "#cf7d3e", light: "#fff6e5", band: "#5a2b18" },
+      { id: "t3", dark: "#7d2c3a", mid: "#c85a68", light: "#ffeef0", band: "#f4c2c8" },
+      { id: "t4", dark: "#4b3b5c", mid: "#8d74a3", light: "#f4eefb", band: "#d9c6eb" }
+    ];
+
+    function buildRealisticBalloonSVG(theme, uid) {
+      return `
+        <svg viewBox="0 0 140 205" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bodyGrad-${uid}" cx="36%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="${theme.light}"/>
+              <stop offset="38%" stop-color="${theme.mid}"/>
+              <stop offset="82%" stop-color="${theme.dark}"/>
+              <stop offset="100%" stop-color="#3b1b14"/>
+            </radialGradient>
+            <linearGradient id="rimLight-${uid}" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(255,235,205,0.42)"/>
+              <stop offset="50%" stop-color="rgba(255,255,255,0)"/>
+              <stop offset="100%" stop-color="rgba(35,15,10,0.48)"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Balon zarfı -->
+          <path d="M70 8
+                   C31 8, 10 42, 14 78
+                   C18 112, 46 130, 56 150
+                   L84 150
+                   C94 130, 122 112, 126 78
+                   C130 42, 109 8, 70 8 Z"
+                fill="url(#bodyGrad-${uid})"/>
+
+          <!-- Dikey panel dikişleri -->
+          <path d="M70 8 C48 48, 48 106, 59 150" fill="none" stroke="rgba(255,248,236,0.34)" stroke-width="1.6"/>
+          <path d="M70 8 C92 48, 92 106, 81 150" fill="none" stroke="rgba(42,18,12,0.32)" stroke-width="1.5"/>
+          <path d="M70 8 C62 54, 62 108, 66 150" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.1"/>
+          <path d="M70 8 C78 54, 78 108, 74 150" fill="none" stroke="rgba(42,18,12,0.22)" stroke-width="1.1"/>
+
+          <!-- Yatay kuşaklar -->
+          <path d="M14 72 Q70 88 126 72 L124 85 Q70 101 16 85 Z" fill="${theme.band}" fill-opacity="0.72"/>
+          <path d="M24 108 Q70 120 116 108 L112 117 Q70 128 28 117 Z" fill="#fff7ea" fill-opacity="0.45"/>
+
+          <!-- Kenar ışık kırılması -->
+          <path d="M70 8
+                   C31 8, 10 42, 14 78
+                   C18 112, 46 130, 56 150
+                   L84 150
+                   C94 130, 122 112, 126 78
+                   C130 42, 109 8, 70 8 Z"
+                fill="url(#rimLight-${uid})"/>
+
+          <!-- Brülör / boğaz halkası -->
+          <rect x="55" y="149" width="30" height="7" rx="2" fill="#3a2a24"/>
+
+          <!-- Halatlar -->
+          <line x1="58" y1="156" x2="60" y2="176" stroke="#2c1d16" stroke-width="1.3"/>
+          <line x1="82" y1="156" x2="80" y2="176" stroke="#2c1d16" stroke-width="1.3"/>
+          <line x1="70" y1="156" x2="70" y2="176" stroke="#2c1d16" stroke-width="1.0" opacity="0.65"/>
+
+          <!-- Sepet -->
+          <rect x="56" y="176" width="28" height="21" rx="3" fill="#6b442a" stroke="#362013" stroke-width="1.4"/>
+          <line x1="56" y1="183" x2="84" y2="183" stroke="#9b6a47" stroke-width="1.1"/>
+          <line x1="56" y1="190" x2="84" y2="190" stroke="#4f311d" stroke-width="1.1"/>
+        </svg>
+      `;
+    }
+
+    function createCappadociaBalloon(intense = false) {
+      const el = document.createElement("div");
+      el.className = "cap-balloon";
+      const theme = balloonThemes[Math.floor(Math.random() * balloonThemes.length)];
+      const uid = Math.random().toString(36).slice(2, 8);
+
+      // Uzak/yakın derinlik hissi (boyut + hafif blur)
+      const isFar = Math.random() < 0.45;
+      const size = isFar ? (56 + Math.random() * 34) : (96 + Math.random() * 58);
+      const blur = isFar ? "1.6px" : "0px";
+      const alpha = isFar ? (0.58 + Math.random() * 0.16) : (intense ? 0.92 : 0.82);
+      const dur = isFar ? (21 + Math.random() * 8) : (15 + Math.random() * 7);
+      const drift = (Math.random() > 0.5 ? 1 : -1) * (20 + Math.random() * 44);
+
+      el.style.left = (2 + Math.random() * 90) + "%";
+      el.style.setProperty("--size", size + "px");
+      el.style.setProperty("--blur", blur);
+      el.style.setProperty("--alpha", alpha.toFixed(2));
+      el.style.setProperty("--dur", dur + "s");
+      el.style.setProperty("--drift", drift + "px");
+      el.innerHTML = buildRealisticBalloonSVG(theme, uid);
+
+      balloonLayer.appendChild(el);
+      setTimeout(() => el.remove(), dur * 1000 + 400);
+    }
+
+    function startBalloons(intense = false) {
+      clearInterval(balloonTimer);
+      const initialCount = intense ? 12 : 8;
+      for (let i = 0; i < initialCount; i++) {
+        setTimeout(() => createCappadociaBalloon(intense), i * 280);
+      }
+      balloonTimer = setInterval(() => createCappadociaBalloon(intense), intense ? 1400 : 2200);
+    }
+
+    // Pachelbel Canon in D esintili yumuşak piyano & yaylı yürüyüşü (Hz)
+    const canonSequence = [
+      { pad: [293.66, 369.99, 440.00], bass: 146.83, notes: [587.33, 554.37, 440.00, 493.88, 440.00, 369.99], stepMs: 740 },
+      { pad: [220.00, 277.18, 329.63], bass: 110.00, notes: [440.00, 415.30, 329.63, 369.99, 329.63, 277.18], stepMs: 740 },
+      { pad: [246.94, 293.66, 369.99], bass: 123.47, notes: [369.99, 329.63, 293.66, 329.63, 369.99, 440.00], stepMs: 740 },
+      { pad: [185.00, 220.00, 277.18], bass: 92.50,  notes: [329.63, 293.66, 277.18, 293.66, 329.63, 369.99], stepMs: 740 },
+      { pad: [196.00, 246.94, 293.66], bass: 98.00,  notes: [293.66, 246.94, 220.00, 246.94, 293.66, 329.63], stepMs: 740 },
+      { pad: [146.83, 220.00, 293.66], bass: 73.42,  notes: [220.00, 246.94, 293.66, 329.63, 369.99, 440.00], stepMs: 740 },
+      { pad: [196.00, 246.94, 392.00], bass: 98.00,  notes: [392.00, 369.99, 329.63, 293.66, 329.63, 369.99], stepMs: 740 },
+      { pad: [220.00, 277.18, 329.63], bass: 110.00, notes: [329.63, 369.99, 440.00, 493.88, 554.37, 587.33], stepMs: 780 }
+    ];
+
+    function initAudio() {
+      if (audioCtx) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextClass();
+
+      const delay = audioCtx.createDelay(1.2);
+      delay.delayTime.value = 0.44;
+
+      const feedback = audioCtx.createGain();
+      feedback.gain.value = 0.34;
+
+      const wet = audioCtx.createGain();
+      wet.gain.value = 0.30;
+
+      const master = audioCtx.createGain();
+      master.gain.value = 0.35;
+
+      delay.connect(feedback);
+      feedback.connect(delay);
+      delay.connect(wet);
+      wet.connect(master);
+      master.connect(audioCtx.destination);
+
+      audioCtx._master = master;
+    }
+
+    function playStringPad(freqs, duration = 4.8) {
+      if (!audioCtx || !audioCtx._master) return;
+      const now = audioCtx.currentTime;
+
+      freqs.forEach((freq) => {
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(900, now);
+
+        const env = audioCtx.createGain();
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.032, now + 1.3);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        const osc = audioCtx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        osc.connect(filter);
+        filter.connect(env);
+        env.connect(audioCtx._master);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.08);
+      });
+    }
+
+    function playPianoVoice(freq, duration = 3.2, velocity = 0.10) {
+      if (!audioCtx || !audioCtx._master) return;
+      const now = audioCtx.currentTime;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1260, now);
+      filter.frequency.exponentialRampToValueAtTime(340, now + duration);
+
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(velocity, now + 0.05);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, now);
+
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const harm = audioCtx.createGain();
+      harm.gain.setValueAtTime(0.09, now);
+      harm.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+
+      osc1.connect(filter);
+      osc2.connect(harm);
+      harm.connect(filter);
+      filter.connect(env);
+      env.connect(audioCtx._master);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration + 0.06);
+      osc2.stop(now + duration + 0.06);
+    }
+
+    function playStep(barIdx = 0, noteIdx = 0) {
+      if (!isPlaying) return;
+      const bar = canonSequence[barIdx % canonSequence.length];
+
+      if (noteIdx === 0) {
+        playStringPad(bar.pad, (bar.stepMs * bar.notes.length) / 1000 + 0.7);
+        playPianoVoice(bar.bass, 4.4, 0.09);
+      }
+
+      playPianoVoice(bar.notes[noteIdx], 3.1, 0.095);
+
+      const nextNote = noteIdx + 1;
+      const nextBar = nextNote >= bar.notes.length ? barIdx + 1 : barIdx;
+      const wrappedNote = nextNote >= bar.notes.length ? 0 : nextNote;
+
+      musicTimer = setTimeout(() => playStep(nextBar, wrappedNote), bar.stepMs);
+    }
+
+    async function startSound() {
+      initAudio();
+      if (audioCtx.state === "suspended") {
+        await audioCtx.resume();
+      }
+      clearTimeout(musicTimer);
+      isPlaying = true;
+      musicBtn.textContent = "🔊 Ses Kapat";
+      playStep(0, 0);
+    }
+
+    function stopSound() {
+      isPlaying = false;
+      clearTimeout(musicTimer);
+      musicBtn.textContent = "🔇 Ses Aç";
+    }
+
+    function toggleSound() {
+      if (isPlaying) stopSound();
+      else startSound();
+    }
+
+    function openInvite() {
+      document.getElementById("cover").classList.add("hidden");
+      document.getElementById("invite").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      startBalloons(true);
+      startSound();
+    }
+
+    startBalloons(false);
+
+    const targetDate = new Date("2027-01-30T13:00:00+03:00").getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const STORAGE_KEY = "lcv_afra_arif_2027";
+    const form = document.getElementById("rsvpForm");
+    const statusMsg = document.getElementById("statusMsg");
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      statusMsg.textContent = "Bu cihazdaki son kaydınız: " + saved;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("fullName").value.trim(),
+        attendance: document.getElementById("attendance").value,
+        guests: document.getElementById("guestCount").value,
+        note: document.getElementById("note").value.trim(),
+        submittedAt: new Date().toISOString()
+      };
+      const summary = `${payload.name} — ${payload.attendance} (${payload.guests} kişi)`;
+      localStorage.setItem(STORAGE_KEY, summary);
+
+      if (SHEETS_WEBHOOK_URL) {
+        try {
+          await fetch(SHEETS_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          statusMsg.textContent = "Teşekkürler, yanıtınız kaydedildi: " + summary;
+          return;
+        } catch (err) {
+          statusMsg.textContent = "Bağlantı hatası oluştu; yanıt bu cihazda saklandı.";
+          return;
+        }
+      }
+
+      statusMsg.textContent = "Yanıtınız kaydedildi: " + summary;
+    });
+  </script>
+</body>
+</html>
