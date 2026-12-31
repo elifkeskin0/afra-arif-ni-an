@@ -23,26 +23,14 @@
       color: var(--text);
       line-height: 1.65;
       background:
-        radial-gradient(circle at 18% 18%, rgba(255, 232, 236, 0.92), transparent 48%),
-        radial-gradient(circle at 84% 22%, rgba(240, 226, 248, 0.88), transparent 50%),
-        radial-gradient(circle at 50% 88%, rgba(226, 238, 226, 0.85), transparent 55%),
-        linear-gradient(160deg, #fbf5f2 0%, #f5ece8 55%, #efe8f0 100%);
+        radial-gradient(circle at 18% 18%, rgba(255, 224, 232, 0.95), transparent 48%),
+        radial-gradient(circle at 84% 22%, rgba(235, 216, 248, 0.92), transparent 50%),
+        radial-gradient(circle at 50% 88%, rgba(214, 236, 216, 0.9), transparent 55%),
+        linear-gradient(160deg, #fbf4f1 0%, #f5e8e4 55%, #ede4f0 100%);
       position: relative;
       overflow-x: hidden;
     }
 
-    /* İsteğe bağlı: Depoya cicekler.jpg yüklersen en arkada yumuşak görünür */
-    .floral-photo {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background: url("cicekler.jpg") center / cover no-repeat;
-      opacity: 0.26;
-      filter: saturate(1.12) contrast(0.98);
-    }
-
-    /* Renkli Lilyum & Şakayık Arka Plan Katmanı */
     .floral-layer {
       position: fixed;
       inset: 0;
@@ -52,40 +40,31 @@
     }
     .flower {
       position: absolute;
-      width: var(--size, 180px);
-      height: var(--size, 180px);
-      opacity: var(--alpha, 0.88);
-      filter:
-        blur(var(--blur, 0px))
-        drop-shadow(0 16px 28px rgba(58, 34, 38, 0.14));
+      width: var(--size, 190px);
+      height: var(--size, 190px);
+      opacity: var(--alpha, 0.9);
+      filter: blur(var(--blur, 0px)) drop-shadow(0 16px 26px rgba(58, 34, 38, 0.16));
       transform-origin: center;
       animation: flowerDrift var(--dur, 18s) ease-in-out infinite alternate;
     }
-    .flower svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .flower svg { width: 100%; height: 100%; display: block; }
     @keyframes flowerDrift {
       0% { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)) scale(0.97); }
-      100% { transform: translate3d(var(--dx, 14px), var(--dy, -16px), 0) rotate(calc(var(--rot, 0deg) + 5deg)) scale(1.03); }
+      100% { transform: translate3d(var(--dx, 12px), var(--dy, -14px), 0) rotate(calc(var(--rot, 0deg) + 5deg)) scale(1.03); }
     }
 
-    /* Köşe aranjmanları (sabit, çerçeve hissi) */
-    .f-tl { top: -38px; left: -42px; --size: 250px; --rot: -14deg; --dx: 10px; --dy: 12px; --dur: 17s; }
-    .f-tr { top: -32px; right: -46px; --size: 240px; --rot: 22deg; --dx: -12px; --dy: 10px; --dur: 19s; }
-    .f-bl { bottom: -44px; left: -36px; --size: 265px; --rot: 12deg; --dx: 12px; --dy: -12px; --dur: 21s; }
-    .f-br { bottom: -40px; right: -34px; --size: 255px; --rot: -18deg; --dx: -10px; --dy: -14px; --dur: 18s; }
-
-    /* Ortada derinlik katan renkli çiçekler */
-    .f-m1 { top: 14%; left: 16%; --size: 135px; --blur: 1.4px; --alpha: 0.62; --rot: 8deg; --dx: 14px; --dy: -10px; --dur: 15s; }
-    .f-m2 { top: 28%; right: 14%; --size: 145px; --blur: 1.6px; --alpha: 0.58; --rot: -24deg; --dx: -14px; --dy: 12px; --dur: 16s; }
-    .f-m3 { bottom: 18%; left: 22%; --size: 128px; --blur: 1.8px; --alpha: 0.55; --rot: 30deg; --dx: 10px; --dy: -14px; --dur: 20s; }
-    .f-m4 { bottom: 26%; right: 19%; --size: 132px; --blur: 1.2px; --alpha: 0.6; --rot: -10deg; --dx: -12px; --dy: -8px; --dur: 14s; }
+    .f-tl { top: -36px; left: -40px; --size: 260px; --rot: -14deg; --dx: 10px; --dy: 12px; --dur: 17s; }
+    .f-tr { top: -32px; right: -44px; --size: 250px; --rot: 22deg; --dx: -12px; --dy: 10px; --dur: 19s; }
+    .f-bl { bottom: -42px; left: -36px; --size: 275px; --rot: 12deg; --dx: 12px; --dy: -12px; --dur: 21s; }
+    .f-br { bottom: -40px; right: -34px; --size: 265px; --rot: -18deg; --dx: -10px; --dy: -14px; --dur: 18s; }
+    .f-m1 { top: 14%; left: 15%; --size: 145px; --blur: 1px; --alpha: 0.72; --rot: 8deg; --dx: 14px; --dy: -10px; --dur: 15s; }
+    .f-m2 { top: 26%; right: 13%; --size: 155px; --blur: 1.2px; --alpha: 0.68; --rot: -24deg; --dx: -14px; --dy: 12px; --dur: 16s; }
+    .f-m3 { bottom: 16%; left: 20%; --size: 138px; --blur: 1.2px; --alpha: 0.66; --rot: 30deg; --dx: 10px; --dy: -14px; --dur: 20s; }
+    .f-m4 { bottom: 24%; right: 18%; --size: 142px; --blur: 1px; --alpha: 0.7; --rot: -10deg; --dx: -12px; --dy: -8px; --dur: 14s; }
 
     .screen {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -102,9 +81,7 @@
       border-radius: 26px;
       padding: 42px 28px;
       text-align: center;
-      box-shadow:
-        0 24px 55px rgba(54, 46, 43, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      box-shadow: 0 24px 55px rgba(54, 46, 43, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.94);
       animation: fadeUp 0.8s ease;
     }
     @keyframes fadeUp {
@@ -183,33 +160,25 @@
   </style>
 </head>
 <body>
-  <div class="floral-photo" aria-hidden="true"></div>
-
   <div class="floral-layer" aria-hidden="true">
-    <!-- Şakayık (Sol Üst - Mercan / Gül Pembesi) -->
     <div class="flower f-tl" id="peonyTL"></div>
-    <!-- Lilyum (Sağ Üst - Fuşya / Pudra Pembe) -->
     <div class="flower f-tr" id="lilyTR"></div>
-    <!-- Lilyum (Sol Alt - Leylak / Mor Tonlu) -->
     <div class="flower f-bl" id="lilyBL"></div>
-    <!-- Şakayık (Sağ Alt - Şeftali / Ahududu) -->
     <div class="flower f-br" id="peonyBR"></div>
-
-    <!-- Derinlik veren orta çiçekler -->
     <div class="flower f-m1" id="lilyM1"></div>
     <div class="flower f-m2" id="peonyM2"></div>
     <div class="flower f-m3" id="peonyM3"></div>
     <div class="flower f-m4" id="lilyM4"></div>
   </div>
 
-  <button class="music-btn" id="musicBtn" type="button" onclick="toggleSound()">🔇 Ses Aç</button>
+  <button class="music-btn" id="musicBtn" type="button">🔇 Ses Aç</button>
 
   <section class="screen" id="cover">
     <div class="card">
       <div class="tag">Davetlisiniz</div>
       <h1>Afra &amp; Arif</h1>
       <p class="sub">Söz Törenimiz · 30 Ocak 2027 · 13.00</p>
-      <button class="btn" type="button" onclick="openInvite()">Davetiyeyi Aç</button>
+      <button class="btn" id="openBtn" type="button">Davetiyeyi Aç</button>
     </div>
   </section>
 
@@ -228,3 +197,260 @@
       <div class="actions">
         <a class="link-btn" target="_blank" rel="noopener"
            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Afra+%26+Arif+S%C3%B6z+T%C3%B6reni&dates=20270130T100000/20270130T150000&location=Via+Event+Davet+Evi,+Y%C3%BCkseltepe+Mah.+1572.+Cd.+No:29,+Ke%C3%A7i%C3%B6ren,+Ankara">
+          Takvime Ekle
+        </a>
+        <a class="link-btn" target="_blank" rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=Via+Event+Davet+Evi+Y%C3%BCkseltepe+Mahallesi+1572.+Caddesi+No+29+Ke%C3%A7i%C3%B6ren+Ankara">
+          Haritada Gör
+        </a>
+      </div>
+
+      <div class="countdown">
+        <div class="box"><span id="days">00</span><small>Gün</small></div>
+        <div class="box"><span id="hours">00</span><small>Saat</small></div>
+        <div class="box"><span id="minutes">00</span><small>Dakika</small></div>
+        <div class="box"><span id="seconds">00</span><small>Saniye</small></div>
+      </div>
+
+      <h3>Katılım Bildirimi (LCV)</h3>
+      <form id="rsvpForm">
+        <input type="text" id="fullName" placeholder="Adınız Soyadınız" required />
+        <select id="attendance">
+          <option value="Katılacağım">Katılacağım</option>
+          <option value="Katılamayacağım">Katılamayacağım</option>
+        </select>
+        <input type="number" id="guestCount" min="1" max="15" value="1" placeholder="Kişi sayısı" required />
+        <textarea id="note" rows="3" placeholder="Notunuz (isteğe bağlı)"></textarea>
+        <button class="btn" type="submit">Cevabı Gönder</button>
+      </form>
+      <div class="status" id="statusMsg"></div>
+    </div>
+  </main>
+
+  <script>
+    const SHEETS_WEBHOOK_URL = "";
+    const musicBtn = document.getElementById("musicBtn");
+    const openBtn = document.getElementById("openBtn");
+
+    function renderPeonySVG(id, outer, mid, inner, center) {
+      let petals = "";
+      for (let i = 0; i < 12; i++) {
+        petals += `<ellipse cx="120" cy="62" rx="34" ry="52" fill="url(#pOuter-${id})" transform="rotate(${i * 30} 120 120)" opacity="0.92"/>`;
+      }
+      for (let i = 0; i < 10; i++) {
+        petals += `<ellipse cx="120" cy="74" rx="28" ry="42" fill="url(#pMid-${id})" transform="rotate(${i * 36 + 15} 120 120)" opacity="0.94"/>`;
+      }
+      for (let i = 0; i < 8; i++) {
+        petals += `<ellipse cx="120" cy="88" rx="20" ry="29" fill="url(#pInner-${id})" transform="rotate(${i * 45 + 8} 120 120)"/>`;
+      }
+      return `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="pOuter-${id}" cx="50%" cy="20%" r="80%"><stop offset="0%" stop-color="${inner}"/><stop offset="65%" stop-color="${outer}"/><stop offset="100%" stop-color="${mid}"/></radialGradient><radialGradient id="pMid-${id}" cx="50%" cy="25%" r="75%"><stop offset="0%" stop-color="#fff"/><stop offset="55%" stop-color="${mid}"/><stop offset="100%" stop-color="${outer}"/></radialGradient><radialGradient id="pInner-${id}" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff8fa"/><stop offset="100%" stop-color="${inner}"/></radialGradient></defs><path d="M52 178 C18 158, 12 122, 46 112 C62 138, 66 158, 52 178 Z" fill="#5e8765" opacity="0.78"/><path d="M188 178 C222 158, 228 122, 194 112 C178 138, 174 158, 188 178 Z" fill="#4f7556" opacity="0.74"/>${petals}<circle cx="120" cy="120" r="14" fill="${center}"/><circle cx="116" cy="116" r="5" fill="#fff7d6" opacity="0.88"/></svg>`;
+    }
+
+    function renderLilySVG(id, petalLight, petalDeep, vein, stamen) {
+      let arms = "";
+      for (let i = 0; i < 6; i++) {
+        arms += `<g transform="rotate(${i * 60} 120 120)"><path d="M120 120 C94 86, 86 42, 120 14 C154 42, 146 86, 120 120 Z" fill="url(#lGrad-${id})" stroke="rgba(120,42,68,0.18)" stroke-width="1.2"/><path d="M120 116 L120 34" stroke="${vein}" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/><circle cx="120" cy="58" r="2.6" fill="${vein}" opacity="0.65"/></g>`;
+      }
+      let stamens = "";
+      for (let i = 0; i < 6; i++) {
+        stamens += `<g transform="rotate(${i * 60 + 30} 120 120)"><path d="M120 120 Q126 95 120 76" fill="none" stroke="#c8d49a" stroke-width="2"/><ellipse cx="120" cy="74" rx="5.5" ry="3.2" fill="${stamen}"/></g>`;
+      }
+      return `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lGrad-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${petalDeep}"/><stop offset="52%" stop-color="${petalLight}"/><stop offset="100%" stop-color="#fff8f5"/></linearGradient></defs><path d="M40 198 C14 166, 20 128, 56 122 C66 150, 62 178, 40 198 Z" fill="#57825e" opacity="0.76"/><path d="M200 198 C226 166, 220 128, 184 122 C174 150, 178 178, 200 198 Z" fill="#476e4e" opacity="0.72"/>${arms}${stamens}<circle cx="120" cy="120" r="10" fill="#8eb068"/></svg>`;
+    }
+
+    try {
+      document.getElementById("peonyTL").innerHTML = renderPeonySVG("ptl", "#e86f88", "#f7b5c3", "#ffe6ec", "#f2b84b");
+      document.getElementById("lilyTR").innerHTML  = renderLilySVG("ltr", "#ff9eb5", "#d94b76", "#8c1d40", "#d46a1e");
+      document.getElementById("lilyBL").innerHTML  = renderLilySVG("lbl", "#c59be8", "#8f56bd", "#562582", "#d9822b");
+      document.getElementById("peonyBR").innerHTML = renderPeonySVG("pbr", "#e88a6b", "#f8c5b0", "#fff0ea", "#e6a83e");
+      document.getElementById("lilyM1").innerHTML  = renderLilySVG("lm1", "#ffb3c6", "#e05a84", "#9e244b", "#cf6e23");
+      document.getElementById("peonyM2").innerHTML = renderPeonySVG("pm2", "#d884b8", "#f2c2e0", "#fdf0f8", "#e8b44c");
+      document.getElementById("peonyM3").innerHTML = renderPeonySVG("pm3", "#f09c67", "#fbd2b5", "#fff6ee", "#d98a2b");
+      document.getElementById("lilyM4").innerHTML  = renderLilySVG("lm4", "#e39ee6", "#a85ec4", "#632b7d", "#d6842c");
+    } catch (e) {}
+
+    let audioCtx = null;
+    let musicTimer = null;
+    let isPlaying = false;
+
+    const canonSequence = [
+      { pad: [293.66, 369.99, 440.00], bass: 146.83, notes: [587.33, 554.37, 440.00, 493.88, 440.00, 369.99], stepMs: 740 },
+      { pad: [220.00, 277.18, 329.63], bass: 110.00, notes: [440.00, 415.30, 329.63, 369.99, 329.63, 277.18], stepMs: 740 },
+      { pad: [246.94, 293.66, 369.99], bass: 123.47, notes: [369.99, 329.63, 293.66, 329.63, 369.99, 440.00], stepMs: 740 },
+      { pad: [185.00, 220.00, 277.18], bass: 92.50,  notes: [329.63, 293.66, 277.18, 293.66, 329.63, 369.99], stepMs: 740 },
+      { pad: [196.00, 246.94, 293.66], bass: 98.00,  notes: [293.66, 246.94, 220.00, 246.94, 293.66, 329.63], stepMs: 740 },
+      { pad: [146.83, 220.00, 293.66], bass: 73.42,  notes: [220.00, 246.94, 293.66, 329.63, 369.99, 440.00], stepMs: 740 },
+      { pad: [196.00, 246.94, 392.00], bass: 98.00,  notes: [392.00, 369.99, 329.63, 293.66, 329.63, 369.99], stepMs: 740 },
+      { pad: [220.00, 277.18, 329.63], bass: 110.00, notes: [329.63, 369.99, 440.00, 493.88, 554.37, 587.33], stepMs: 780 }
+    ];
+
+    function initAudio() {
+      if (audioCtx) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      audioCtx = new AudioContextClass();
+
+      const delay = audioCtx.createDelay(1.2);
+      delay.delayTime.value = 0.44;
+      const feedback = audioCtx.createGain();
+      feedback.gain.value = 0.34;
+      const wet = audioCtx.createGain();
+      wet.gain.value = 0.30;
+      const master = audioCtx.createGain();
+      master.gain.value = 0.35;
+
+      delay.connect(feedback);
+      feedback.connect(delay);
+      delay.connect(wet);
+      wet.connect(master);
+      master.connect(audioCtx.destination);
+      audioCtx._master = master;
+    }
+
+    function playStringPad(freqs, duration = 4.8) {
+      if (!audioCtx || !audioCtx._master) return;
+      const now = audioCtx.currentTime;
+      freqs.forEach((freq) => {
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(900, now);
+        const env = audioCtx.createGain();
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.032, now + 1.3);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        const osc = audioCtx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.connect(filter);
+        filter.connect(env);
+        env.connect(audioCtx._master);
+        osc.start(now);
+        osc.stop(now + duration + 0.08);
+      });
+    }
+
+    function playPianoVoice(freq, duration = 3.2, velocity = 0.10) {
+      if (!audioCtx || !audioCtx._master) return;
+      const now = audioCtx.currentTime;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1260, now);
+      filter.frequency.exponentialRampToValueAtTime(340, now + duration);
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(velocity, now + 0.05);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, now);
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 2, now);
+      const harm = audioCtx.createGain();
+      harm.gain.setValueAtTime(0.09, now);
+      harm.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+      osc1.connect(filter);
+      osc2.connect(harm);
+      harm.connect(filter);
+      filter.connect(env);
+      env.connect(audioCtx._master);
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration + 0.06);
+      osc2.stop(now + duration + 0.06);
+    }
+
+    function playStep(barIdx = 0, noteIdx = 0) {
+      if (!isPlaying) return;
+      const bar = canonSequence[barIdx % canonSequence.length];
+      if (noteIdx === 0) {
+        playStringPad(bar.pad, (bar.stepMs * bar.notes.length) / 1000 + 0.7);
+        playPianoVoice(bar.bass, 4.4, 0.09);
+      }
+      playPianoVoice(bar.notes[noteIdx], 3.1, 0.095);
+      const nextNote = noteIdx + 1;
+      const nextBar = nextNote >= bar.notes.length ? barIdx + 1 : barIdx;
+      const wrappedNote = nextNote >= bar.notes.length ? 0 : nextNote;
+      musicTimer = setTimeout(() => playStep(nextBar, wrappedNote), bar.stepMs);
+    }
+
+    async function startSound() {
+      try {
+        initAudio();
+        if (audioCtx && audioCtx.state === "suspended") {
+          await audioCtx.resume();
+        }
+        clearTimeout(musicTimer);
+        isPlaying = true;
+        musicBtn.textContent = "🔊 Ses Kapat";
+        playStep(0, 0);
+      } catch (e) {}
+    }
+
+    function stopSound() {
+      isPlaying = false;
+      clearTimeout(musicTimer);
+      musicBtn.textContent = "🔇 Ses Aç";
+    }
+
+    function openInvite() {
+      document.getElementById("cover").classList.add("hidden");
+      document.getElementById("invite").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      startSound();
+    }
+
+    openBtn.addEventListener("click", openInvite);
+    musicBtn.addEventListener("click", () => {
+      if (isPlaying) stopSound();
+      else startSound();
+    });
+
+    const targetDate = new Date("2027-01-30T13:00:00+03:00").getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const STORAGE_KEY = "lcv_afra_arif_2027";
+    const form = document.getElementById("rsvpForm");
+    const statusMsg = document.getElementById("statusMsg");
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) statusMsg.textContent = "Bu cihazdaki son kaydınız: " + saved;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("fullName").value.trim(),
+        attendance: document.getElementById("attendance").value,
+        guests: document.getElementById("guestCount").value,
+        note: document.getElementById("note").value.trim(),
+        submittedAt: new Date().toISOString()
+      };
+      const summary = `${payload.name} — ${payload.attendance} (${payload.guests} kişi)`;
+      localStorage.setItem(STORAGE_KEY, summary);
+      if (SHEETS_WEBHOOK_URL) {
+        try {
+          await fetch(SHEETS_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          statusMsg.textContent = "Teşekkürler, yanıtınız kaydedildi: " + summary;
+          return;
+        } catch (err) {
+          statusMsg.textContent = "Bağlantı hatası oluştu; yanıt bu cihazda saklandı.";
+          return;
+        }
+      }
+      statusMsg.textContent = "Yanıtınız kaydedildi: " + summary;
+    });
+  </script>
+</body>
+</html>
