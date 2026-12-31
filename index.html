@@ -47,44 +47,81 @@
                   0 28px 60px rgba(166, 124, 104, 0.12);
     }
     .orb-1 {
-      width: 340px;
-      height: 340px;
-      top: -60px;
-      left: -70px;
+      width: 340px; height: 340px; top: -60px; left: -70px;
       background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(235, 198, 192, 0.52) 55%, rgba(214, 174, 168, 0.18) 100%);
       animation-duration: 16s;
     }
     .orb-2 {
-      width: 280px;
-      height: 280px;
-      bottom: -40px;
-      right: -50px;
+      width: 280px; height: 280px; bottom: -40px; right: -50px;
       background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95), rgba(212, 196, 224, 0.55) 58%, rgba(190, 172, 206, 0.18) 100%);
-      animation-duration: 20s;
-      animation-delay: -4s;
+      animation-duration: 20s; animation-delay: -4s;
     }
     .orb-3 {
-      width: 190px;
-      height: 190px;
-      top: 18%;
-      right: 12%;
+      width: 190px; height: 190px; top: 18%; right: 12%;
       background: radial-gradient(circle at 35% 30%, rgba(255, 252, 245, 0.95), rgba(246, 224, 198, 0.55) 60%, rgba(216, 184, 152, 0.16) 100%);
-      animation-duration: 14s;
-      animation-delay: -2s;
+      animation-duration: 14s; animation-delay: -2s;
     }
     .orb-4 {
-      width: 150px;
-      height: 150px;
-      bottom: 22%;
-      left: 10%;
+      width: 150px; height: 150px; bottom: 22%; left: 10%;
       background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), rgba(232, 208, 198, 0.48) 62%, rgba(200, 166, 152, 0.14) 100%);
-      animation-duration: 17s;
-      animation-delay: -6s;
+      animation-duration: 17s; animation-delay: -6s;
     }
     @keyframes float3d {
       0% { transform: translate3d(0, 0, 0) scale(1); }
       50% { transform: translate3d(22px, -18px, 40px) scale(1.06); }
       100% { transform: translate3d(-16px, 20px, -20px) scale(0.96); }
+    }
+
+    /* 3D Uçan Balonlar Katmanı */
+    .balloon-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      perspective: 900px;
+    }
+    .balloon {
+      position: absolute;
+      bottom: -140px;
+      width: var(--size, 64px);
+      height: calc(var(--size, 64px) * 1.18);
+      border-radius: 50% 50% 46% 46%;
+      transform-style: preserve-3d;
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.28) 22%, transparent 45%),
+        radial-gradient(circle at 65% 78%, rgba(54, 46, 43, 0.22), transparent 62%),
+        var(--color, #e8c7be);
+      box-shadow:
+        inset -10px -14px 24px rgba(54, 46, 43, 0.18),
+        0 18px 34px rgba(54, 46, 43, 0.12);
+      animation: balloonRise var(--dur, 12s) ease-in forwards;
+      opacity: 0;
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 99%;
+      width: 1.5px;
+      height: 68px;
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, rgba(166, 124, 104, 0.55), transparent);
+    }
+    @keyframes balloonRise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, -80px) rotateY(-12deg) scale(0.86);
+      }
+      12% { opacity: 0.88; }
+      50% {
+        transform: translate3d(var(--drift, 28px), -55vh, 45px) rotateY(14deg) scale(1);
+      }
+      88% { opacity: 0.78; }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--drift, 28px) * -0.6), -122vh, 20px) rotateY(-8deg) scale(0.95);
+      }
     }
 
     /* Yumuşak Işık Süzmesi */
@@ -170,289 +207,5 @@
       transition: background 0.2s ease, transform 0.2s ease;
     }
     .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
-    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0 22px; }
-    .link-btn {
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      background: rgba(255, 255, 255, 0.85);
-    }
-    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 8px; }
-    .box { background: rgba(248, 243, 238, 0.78); border: 1px solid var(--border); border-radius: 12px; padding: 12px 6px; }
-    .box span { display: block; font-size: 1.45rem; font-weight: 700; }
-    .box small { color: var(--muted); font-size: 0.78rem; }
-    form { display: grid; gap: 12px; text-align: left; margin-top: 12px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 1rem;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.92);
-    }
-    .status { margin-top: 12px; font-size: 0.95rem; color: var(--accent-dark); min-height: 22px; }
-    .music-btn {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 20;
-      background: rgba(255, 252, 249, 0.92);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(54, 46, 43, 0.1);
-    }
-    .hidden { display: none; }
-  </style>
-</head>
-<body>
-  <div class="bg-scene" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="orb orb-4"></div>
-  </div>
-  <div class="light-beam" aria-hidden="true"></div>
-
-  <button class="music-btn" id="musicBtn" type="button" onclick="toggleSound()">🔇 Ses Aç</button>
-
-  <section class="screen" id="cover">
-    <div class="card">
-      <div class="tag">Davetlisiniz</div>
-      <h1>Afra &amp; Arif</h1>
-      <p class="sub">Söz Törenimiz · 30 Ocak 2027</p>
-      <button class="btn" type="button" onclick="openInvite()">Davetiyeyi Aç</button>
-    </div>
-  </section>
-
-  <main class="screen hidden" id="invite">
-    <div class="card">
-      <div class="tag">Söz Davetiyesi</div>
-      <h2>Afra &amp; Arif</h2>
-      <p class="sub">Bu özel günümüzü sizinle paylaşmaktan mutluluk duyarız.</p>
-
-      <div class="meta">
-        <div><strong>Tarih:</strong> 30 Ocak 2027</div>
-        <div><strong>Mekan:</strong> Via Event Davet Evi</div>
-        <div><strong>Adres:</strong> Yükseltepe Mahallesi, 1572. Caddesi No: 29, Keçiören / Ankara</div>
-      </div>
-
-      <div class="actions">
-        <a class="link-btn" target="_blank" rel="noopener"
-           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Afra+%26+Arif+S%C3%B6z+T%C3%B6reni&dates=20270130T160000/20270130T210000&location=Via+Event+Davet+Evi,+Y%C3%BCkseltepe+Mah.+1572.+Cd.+No:29,+Ke%C3%A7i%C3%B6ren,+Ankara">
-          Takvime Ekle
-        </a>
-        <a class="link-btn" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/search/?api=1&query=Via+Event+Davet+Evi+Y%C3%BCkseltepe+Mahallesi+1572.+Caddesi+No+29+Ke%C3%A7i%C3%B6ren+Ankara">
-          Haritada Gör
-        </a>
-      </div>
-
-      <div class="countdown">
-        <div class="box"><span id="days">00</span><small>Gün</small></div>
-        <div class="box"><span id="hours">00</span><small>Saat</small></div>
-        <div class="box"><span id="minutes">00</span><small>Dakika</small></div>
-        <div class="box"><span id="seconds">00</span><small>Saniye</small></div>
-      </div>
-
-      <h3>Katılım Bildirimi (LCV)</h3>
-      <form id="rsvpForm">
-        <input type="text" id="fullName" placeholder="Adınız Soyadınız" required />
-        <select id="attendance">
-          <option value="Katılacağım">Katılacağım</option>
-          <option value="Katılamayacağım">Katılamayacağım</option>
-        </select>
-        <input type="number" id="guestCount" min="1" max="15" value="1" placeholder="Kişi sayısı" required />
-        <textarea id="note" rows="3" placeholder="Notunuz (isteğe bağlı)"></textarea>
-        <button class="btn" type="submit">Cevabı Gönder</button>
-      </form>
-      <div class="status" id="statusMsg"></div>
-    </div>
-  </main>
-
-  <script>
-    const SHEETS_WEBHOOK_URL = "";
-    const musicBtn = document.getElementById("musicBtn");
-
-    let audioCtx = null;
-    let musicTimer = null;
-    let isPlaying = false;
-
-    // Söz davetiyesine uygun romantik, yumuşak arpej + piyano melodisi (Hz)
-    const sequence = [
-      { bass: 130.81, melody: [261.63, 329.63, 392.00, 493.88, 392.00, 329.63], stepMs: 560 }, // Cmaj7
-      { bass: 110.00, melody: [220.00, 261.63, 329.63, 392.00, 329.63, 261.63], stepMs: 560 }, // Am7
-      { bass: 87.31,  melody: [174.61, 220.00, 261.63, 349.23, 329.63, 261.63], stepMs: 560 }, // Fmaj7
-      { bass: 98.00,  melody: [196.00, 246.94, 293.66, 392.00, 329.63, 293.66], stepMs: 600 }  // G6
-    ];
-
-    function initAudio() {
-      if (audioCtx) return;
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AudioContextClass();
-
-      const delay = audioCtx.createDelay(1.0);
-      delay.delayTime.value = 0.32;
-
-      const feedback = audioCtx.createGain();
-      feedback.gain.value = 0.28;
-
-      const wet = audioCtx.createGain();
-      wet.gain.value = 0.25;
-
-      const master = audioCtx.createGain();
-      master.gain.value = 0.38;
-
-      delay.connect(feedback);
-      feedback.connect(delay);
-      delay.connect(wet);
-      wet.connect(master);
-      master.connect(audioCtx.destination);
-
-      audioCtx._master = master;
-    }
-
-    function playTone(freq, duration = 2.9, velocity = 0.12) {
-      if (!audioCtx || !audioCtx._master) return;
-      const now = audioCtx.currentTime;
-
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(1450, now);
-      filter.frequency.exponentialRampToValueAtTime(380, now + duration);
-
-      const env = audioCtx.createGain();
-      env.gain.setValueAtTime(0.0001, now);
-      env.gain.linearRampToValueAtTime(velocity, now + 0.04);
-      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-      const osc1 = audioCtx.createOscillator();
-      osc1.type = "triangle";
-      osc1.frequency.setValueAtTime(freq, now);
-
-      const osc2 = audioCtx.createOscillator();
-      osc2.type = "sine";
-      osc2.frequency.setValueAtTime(freq * 2, now);
-
-      const harm = audioCtx.createGain();
-      harm.gain.setValueAtTime(0.12, now);
-      harm.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
-
-      osc1.connect(filter);
-      osc2.connect(harm);
-      harm.connect(filter);
-      filter.connect(env);
-      env.connect(audioCtx._master);
-
-      osc1.start(now);
-      osc2.start(now);
-      osc1.stop(now + duration + 0.05);
-      osc2.stop(now + duration + 0.05);
-    }
-
-    function playStep(barIdx = 0, noteIdx = 0) {
-      if (!isPlaying) return;
-      const bar = sequence[barIdx % sequence.length];
-      if (noteIdx === 0) {
-        playTone(bar.bass, 3.8, 0.10);
-      }
-      playTone(bar.melody[noteIdx], 2.8, 0.11);
-
-      const nextNote = noteIdx + 1;
-      const nextBar = nextNote >= bar.melody.length ? barIdx + 1 : barIdx;
-      const wrappedNote = nextNote >= bar.melody.length ? 0 : nextNote;
-
-      musicTimer = setTimeout(() => playStep(nextBar, wrappedNote), bar.stepMs);
-    }
-
-    async function startSound() {
-      initAudio();
-      if (audioCtx.state === "suspended") {
-        await audioCtx.resume();
-      }
-      clearTimeout(musicTimer);
-      isPlaying = true;
-      musicBtn.textContent = "🔊 Ses Kapat";
-      playStep(0, 0);
-    }
-
-    function stopSound() {
-      isPlaying = false;
-      clearTimeout(musicTimer);
-      musicBtn.textContent = "🔇 Ses Aç";
-    }
-
-    function toggleSound() {
-      if (isPlaying) stopSound();
-      else startSound();
-    }
-
-    function openInvite() {
-      document.getElementById("cover").classList.add("hidden");
-      document.getElementById("invite").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      startSound();
-    }
-
-    const targetDate = new Date("2027-01-30T19:00:00+03:00").getTime();
-    function updateCountdown() {
-      const diff = Math.max(0, targetDate - Date.now());
-      document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-      document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    const STORAGE_KEY = "lcv_afra_arif_2027";
-    const form = document.getElementById("rsvpForm");
-    const statusMsg = document.getElementById("statusMsg");
-
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      statusMsg.textContent = "Bu cihazdaki son kaydınız: " + saved;
-    }
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const payload = {
-        name: document.getElementById("fullName").value.trim(),
-        attendance: document.getElementById("attendance").value,
-        guests: document.getElementById("guestCount").value,
-        note: document.getElementById("note").value.trim(),
-        submittedAt: new Date().toISOString()
-      };
-      const summary = `${payload.name} — ${payload.attendance} (${payload.guests} kişi)`;
-      localStorage.setItem(STORAGE_KEY, summary);
-
-      if (SHEETS_WEBHOOK_URL) {
-        try {
-          await fetch(SHEETS_WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          statusMsg.textContent = "Teşekkürler, yanıtınız kaydedildi: " + summary;
-          return;
-        } catch (err) {
-          statusMsg.textContent = "Bağlantı hatası oluştu; yanıt bu cihazda saklandı.";
-          return;
-        }
-      }
-
-      statusMsg.textContent = "Yanıtınız kaydedildi: " + summary;
-    });
-  </script>
-</body>
-</html>
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap:
+               
