@@ -1,519 +1,559 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Afra &amp; Arif — Düğün Davetiyesi</title>
+  <title>Afra &amp; Arif — Söz Davetiyesi</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond (serif display) & Plus Jakarta Sans (clean UI/body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF7F2',
+            cream: '#F3EDE3',
+            ink: '#2C2A27',
+            muted: '#6E6960',
+            sage: '#6B7D6B',
+            sageDark: '#526252',
+            gold: '#B89B6A',
+            borderSoft: '#E5DDD0',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #f6f3ee;
-      --card: #fcfbf9;
-      --ink: #27302a;
-      --muted: #647068;
-      --sage: #6f8273;
-      --sage-soft: #e6ece7;
-      --gold: #b89b6a;
-      --border: rgba(39, 48, 42, 0.12);
-      --shadow: 0 22px 60px rgba(39, 48, 42, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    /* Subtle paper grain & reveal animations */
     body {
-      margin: 0;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 8%, rgba(111, 130, 115, 0.14), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(184, 155, 106, 0.14), transparent 45%),
-        var(--bg);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      background-color: #FAF7F2;
+      color: #2C2A27;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
-    .wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 36px 20px 72px;
+    .paper-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(243, 237, 227, 0.65) 100%);
+      box-shadow: 0 20px 50px -20px rgba(44, 42, 39, 0.14);
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hero {
-      position: relative;
-      padding: 64px 32px 54px;
-      text-align: center;
-      background:
-        linear-gradient(180deg, rgba(111, 130, 115, 0.09) 0%, rgba(252, 251, 249, 0.96) 100%);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--sage);
-      font-weight: 600;
-    }
-
-    .eyebrow::before,
-    .eyebrow::after {
-      content: "";
-      width: 28px;
-      height: 1px;
-      background: var(--gold);
-      opacity: 0.7;
-    }
-
-    h1, h2, h3, .serif {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-weight: 500;
-      margin: 0;
-    }
-
-    .names {
-      margin-top: 18px;
-      font-size: clamp(44px, 9vw, 74px);
-      line-height: 1.02;
-      letter-spacing: 0.02em;
-      color: var(--ink);
-    }
-
-    .names span {
-      display: block;
-      font-style: italic;
-      font-size: 0.56em;
-      color: var(--gold);
-      margin: 4px 0;
-    }
-
-    .hero-date {
-      margin-top: 22px;
-      font-size: 14px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 28px;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      padding: 11px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: rgba(111, 130, 115, 0.45);
-    }
-
-    .btn-primary {
-      background: var(--sage);
-      color: #fff;
-      border-color: var(--sage);
-    }
-
-    .btn-primary:hover {
-      background: #5e7062;
-    }
-
-    .section {
-      padding: 44px 32px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section:last-of-type {
-      border-bottom: none;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 34px;
-      margin-bottom: 14px;
-    }
-
-    .lead {
-      max-width: 560px;
-      margin: 0 auto;
-      text-align: center;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .families {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 28px;
-    }
-
-    .box {
-      background: var(--sage-soft);
-      border: 1px solid rgba(111, 130, 115, 0.18);
-      border-radius: 20px;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .box-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--sage);
-      font-weight: 600;
-    }
-
-    .box-value {
-      margin-top: 6px;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 24px;
-      color: var(--ink);
-    }
-
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    .cd-item {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 10px;
-      text-align: center;
-    }
-
-    .cd-num {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 38px;
-      line-height: 1;
-      color: var(--ink);
-    }
-
-    .cd-lbl {
-      margin-top: 6px;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .details-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    .detail-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-    }
-
-    .detail-card p {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    form {
-      max-width: 540px;
-      margin: 24px auto 0;
-      display: grid;
-      gap: 14px;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--ink);
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(111, 130, 115, 0.28);
-      border-color: var(--sage);
-    }
-
-    .status {
-      margin-top: 6px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: var(--sage-soft);
-      color: var(--ink);
-      font-size: 14px;
-      display: none;
-    }
-
-    .status.show {
-      display: block;
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    @media (max-width: 640px) {
-      .families, .details-grid, .row-2 {
-        grid-template-columns: 1fr;
-      }
-      .countdown {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .hero, .section {
-        padding-left: 20px;
-        padding-right: 20px;
-      }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
-<body>
-  <main class="wrap">
-    <article class="card">
-      <header class="hero">
-        <div class="eyebrow">Nikâh &amp; Düğün Davetiyesi</div>
-        <h1 class="names">Afra <span>&amp;</span> Arif</h1>
-        <p class="hero-date">20 Haziran 2027 · Cumartesi · Saat 19:30</p>
-        <nav class="nav" aria-label="Davetiye bölümleri">
-          <a class="btn btn-primary" href="#rsvp">LCV Bildir</a>
-          <a class="btn" href="#detaylar">Tarih &amp; Mekân</a>
-          <a class="btn" href="#geri-sayim">Geri Sayım</a>
-        </nav>
-      </header>
+<body class="antialiased selection:bg-sage/20 selection:text-ink overflow-x-hidden">
+  <!-- Top subtle navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-paper/85 border-b border-borderSoft/80">
+    <nav class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between text-xs sm:text-sm">
+      <a href="#hero" class="font-serif text-lg sm:text-xl tracking-wide text-ink font-medium">
+        A &amp; A
+      </a>
+      <div class="flex items-center gap-4 sm:gap-7 text-muted">
+        <a href="#davet" class="hover:text-ink transition-colors py-2">Davet</a>
+        <a href="#detaylar" class="hover:text-ink transition-colors py-2">Detaylar</a>
+        <a href="#geri-sayim" class="hover:text-ink transition-colors py-2">Geri Sayım</a>
+        <a href="#lcv" class="hover:text-ink transition-colors py-2 font-medium text-sageDark">LCV</a>
+      </div>
+    </nav>
+  </header>
 
-      <section class="section">
-        <h2 class="section-title">Birlikte Yeni Bir Hayata</h2>
-        <p class="lead">
-          Ailelerimizin ve sevdiklerimizin şahitliğinde çıktığımız bu mutlu yolculukta,
-          sizleri de aramızda görmekten büyük onur ve mutluluk duyarız.
-        </p>
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-12 sm:space-y-16">
+    <!-- Hero Invitation Card -->
+    <section
+      id="hero"
+      class="paper-card rounded-3xl border border-borderSoft px-6 py-12 sm:px-14 sm:py-20 text-center relative overflow-hidden"
+    >
+      <!-- Top Botanical SVG Accent -->
+      <svg
+        class="w-36 sm:w-48 h-auto mx-auto text-sage/75 mb-6"
+        viewBox="0 0 240 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          d="M20 46C65 24 105 22 120 34C135 22 175 24 220 46"
+          stroke="currentColor"
+          stroke-width="1.1"
+          stroke-linecap="round"
+        />
+        <ellipse cx="64" cy="30" rx="11" ry="4.5" transform="rotate(-22 64 30)" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9" />
+        <ellipse cx="92" cy="24" rx="10" ry="4" transform="rotate(-12 92 24)" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9" />
+        <ellipse cx="176" cy="30" rx="11" ry="4.5" transform="rotate(22 176 30)" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9" />
+        <ellipse cx="148" cy="24" rx="10" ry="4" transform="rotate(12 148 24)" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="0.9" />
+        <circle cx="120" cy="34" r="4" fill="#B89B6A" fill-opacity="0.65" />
+      </svg>
 
-        <div class="families">
-          <div class="box">
-            <div class="box-label">Kız Ailesi</div>
-            <div class="box-value">Afra’nın Ailesi</div>
-          </div>
-          <div class="box">
-            <div class="box-label">Erkek Ailesi</div>
-            <div class="box-value">Arif’in Ailesi</div>
-          </div>
+      <p class="uppercase tracking-[0.28em] text-[11px] sm:text-xs text-muted mb-4">
+        Söz Davetiyesi
+      </p>
+
+      <h1 class="font-serif text-5xl sm:text-7xl font-normal text-ink tracking-tight leading-none">
+        Afra <span class="italic text-gold mx-1 sm:mx-2">&amp;</span> Arif
+      </h1>
+
+      <div class="mt-7 inline-flex items-center gap-3 text-xs sm:text-sm tracking-[0.18em] uppercase text-muted border-y border-borderSoft py-2.5 px-5 rounded-full">
+        <span>30.01.2027</span>
+        <span class="text-gold">•</span>
+        <span>Cumartesi</span>
+      </div>
+
+      <p class="mt-8 max-w-xl mx-auto text-sm sm:text-base text-muted leading-relaxed">
+        Söz yüzüklerimizi takacağımız bu özel günde, ailelerimizle birlikte siz değerli dostlarımızı da aramızda görmekten mutluluk duyarız.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+        <a
+          href="#lcv"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-sage text-white text-sm font-medium tracking-wide hover:bg-sageDark transition-colors shadow-sm"
+        >
+          LCV Bildirimi Yap
+        </a>
+        <a
+          href="#detaylar"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-borderSoft bg-white/70 text-ink text-sm font-medium tracking-wide hover:bg-cream transition-colors"
+        >
+          Tören Bilgileri
+        </a>
+      </div>
+    </section>
+
+    <!-- Invitation Message Section -->
+    <section id="davet" class="reveal paper-card rounded-3xl border border-borderSoft px-6 py-10 sm:px-12 sm:py-14 text-center">
+      <p class="uppercase tracking-[0.22em] text-xs text-gold mb-3">Davet Mesajı</p>
+      <h2 class="font-serif text-3xl sm:text-4xl text-ink mb-6">Sevgili Ailemiz ve Dostlarımız</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 max-w-lg mx-auto mb-7 text-sm text-muted">
+        <div class="rounded-2xl bg-paper/80 border border-borderSoft/80 p-4">
+          <p class="text-[11px] uppercase tracking-widest text-muted/80 mb-1">Kız Ailesi</p>
+          <p class="font-serif text-xl text-ink">TANRIVERDİ Ailesi</p>
         </div>
-      </section>
-
-      <section class="section" id="geri-sayim">
-        <h2 class="section-title">Büyük Güne Kalan Süre</h2>
-        <div class="countdown" aria-live="polite">
-          <div class="cd-item">
-            <div class="cd-num" id="days">00</div>
-            <div class="cd-lbl">Gün</div>
-          </div>
-          <div class="cd-item">
-            <div class="cd-num" id="hours">00</div>
-            <div class="cd-lbl">Saat</div>
-          </div>
-          <div class="cd-item">
-            <div class="cd-num" id="minutes">00</div>
-            <div class="cd-lbl">Dakika</div>
-          </div>
-          <div class="cd-item">
-            <div class="cd-num" id="seconds">00</div>
-            <div class="cd-lbl">Saniye</div>
-          </div>
+        <div class="rounded-2xl bg-paper/80 border border-borderSoft/80 p-4">
+          <p class="text-[11px] uppercase tracking-widest text-muted/80 mb-1">Erkek Ailesi</p>
+          <p class="font-serif text-xl text-ink">KESKİN Ailesi</p>
         </div>
-      </section>
+      </div>
 
-      <section class="section" id="detaylar">
-        <h2 class="section-title">Tarih &amp; Mekân Bilgileri</h2>
-        <div class="details-grid">
-          <div class="detail-card">
-            <div class="box-label">Tören Zamanı</div>
-            <h3 class="serif" style="font-size:26px; margin-top:4px;">20 Haziran 2027</h3>
-            <p>Kokteyl: 19:00 · Nikâh &amp; Eğlence: 19:30</p>
-          </div>
-          <div class="detail-card">
-            <div class="box-label">Mekân &amp; Adres</div>
-            <h3 class="serif" style="font-size:26px; margin-top:4px;">Bahçe Davet Evi</h3>
-            <p id="addressText">Örnek Mah. Atatürk Cad. No: 12, Merkez</p>
-            <div class="actions-row">
-              <button class="btn" type="button" id="copyAddrBtn">Adresi Kopyala</button>
-              <a
-                class="btn"
-                href="https://maps.google.com/?q=Bahce+Davet+Evi"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Haritada Aç</a>
-            </div>
-          </div>
+      <p class="font-serif italic text-xl sm:text-2xl text-ink/90 leading-relaxed max-w-xl mx-auto">
+        “İki kalbin aynı ritimde attığı bu özel günde; dualarınız, gülümsemeniz ve varlığınız mutluluğumuzu taçlandıracak.”
+      </p>
+    </section>
+
+    <!-- Event Details Section -->
+    <section id="detaylar" class="reveal space-y-5">
+      <div class="text-center">
+        <p class="uppercase tracking-[0.22em] text-xs text-gold mb-2">Program &amp; Konum</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink">Tören Detayları</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="paper-card rounded-2xl border border-borderSoft p-6 text-center">
+          <p class="text-xs uppercase tracking-widest text-muted mb-2">Tarih</p>
+          <p class="font-serif text-2xl text-ink">30.01.2027</p>
+          <p class="text-xs text-muted mt-1">Cumartesi</p>
         </div>
-      </section>
 
-      <section class="section" id="rsvp">
-        <h2 class="section-title">LCV (Katılım Bildirimi)</h2>
-        <p class="lead">Lütfen katılım durumunuzu en geç 1 Haziran 2027 tarihine kadar paylaşınız.</p>
+        <div class="paper-card rounded-2xl border border-borderSoft p-6 text-center">
+          <p class="text-xs uppercase tracking-widest text-muted mb-2">Saat</p>
+          <p class="font-serif text-2xl text-ink">13:00</p>
+          <p class="text-xs text-muted mt-1">Söz &amp; İkram Töreni</p>
+        </div>
 
-        <form id="rsvpForm">
-          <div class="row-2">
-            <div>
-              <label for="guestName">Ad Soyad</label>
-              <input id="guestName" name="guestName" type="text" required placeholder="Adınız Soyadınız" />
-            </div>
-            <div>
-              <label for="guestCount">Kişi Sayısı</label>
-              <select id="guestCount" name="guestCount">
-                <option value="1">1 Kişi</option>
-                <option value="2" selected>2 Kişi</option>
-                <option value="3">3 Kişi</option>
-                <option value="4">4 Kişi</option>
-              </select>
-            </div>
-          </div>
+        <div class="paper-card rounded-2xl border border-borderSoft p-6 text-center">
+          <p class="text-xs uppercase tracking-widest text-muted mb-2">Kıyafet Kodu</p>
+          <p class="font-serif text-2xl text-ink">Zarif Şıklık</p>
+          <p class="text-xs text-muted mt-1">Krem &amp; Doğal Tonlar</p>
+        </div>
+      </div>
 
+      <!-- Venue & Copyable Address Card -->
+      <div class="paper-card rounded-3xl border border-borderSoft p-6 sm:p-9">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-borderSoft pb-5">
           <div>
-            <label for="attendance">Katılım Durumu</label>
-            <select id="attendance" name="attendance">
-              <option value="Katılıyorum">Evet, mutlulukla katılıyorum</option>
-              <option value="Katılamıyorum">Maalesef katılamıyorum</option>
+            <p class="text-xs uppercase tracking-widest text-sageDark font-medium mb-1">Mekân</p>
+            <h3 class="font-serif text-2xl sm:text-3xl text-ink">Via Event Davet Evi</h3>
+            <p id="venue-address" class="text-sm text-muted mt-1">
+              Yükseltepe Mahallesi, 1572. Caddesi No: 29, Keçiören / Ankara
+            </p>
+          </div>
+          <button
+            type="button"
+            id="copy-address-btn"
+            class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium hover:bg-cream transition-colors cursor-pointer"
+          >
+            <span id="copy-label">Adresi Kopyala</span>
+          </button>
+        </div>
+
+        <div class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-muted">
+          <p>Misafir otoparkı ve giriş yönlendirmesi davet evi önünde mevcuttur.</p>
+          <a
+            href="https://maps.google.com/?q=Y%C3%BCkseltepe+Mahallesi+1572.+Caddesi+No+29+Ke%C3%A7i%C3%B6ren+Ankara+Via+Event+Davet+Evi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sageDark font-medium hover:underline underline-offset-4"
+          >
+            Haritada Aç →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section id="geri-sayim" class="reveal paper-card rounded-3xl border border-borderSoft px-6 py-10 text-center">
+      <p class="uppercase tracking-[0.22em] text-xs text-gold mb-2">Büyük Güne</p>
+      <h2 class="font-serif text-3xl text-ink mb-7">Geri Sayım</h2>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto">
+        <div class="rounded-2xl bg-paper border border-borderSoft p-4">
+          <div id="cd-days" class="font-serif text-4xl sm:text-5xl text-ink">00</div>
+          <div class="text-xs uppercase tracking-widest text-muted mt-1">Gün</div>
+        </div>
+        <div class="rounded-2xl bg-paper border border-borderSoft p-4">
+          <div id="cd-hours" class="font-serif text-4xl sm:text-5xl text-ink">00</div>
+          <div class="text-xs uppercase tracking-widest text-muted mt-1">Saat</div>
+        </div>
+        <div class="rounded-2xl bg-paper border border-borderSoft p-4">
+          <div id="cd-minutes" class="font-serif text-4xl sm:text-5xl text-ink">00</div>
+          <div class="text-xs uppercase tracking-widest text-muted mt-1">Dakika</div>
+        </div>
+        <div class="rounded-2xl bg-paper border border-borderSoft p-4">
+          <div id="cd-seconds" class="font-serif text-4xl sm:text-5xl text-ink">00</div>
+          <div class="text-xs uppercase tracking-widest text-muted mt-1">Saniye</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP Form Section -->
+    <section id="lcv" class="reveal paper-card rounded-3xl border border-borderSoft px-6 py-10 sm:px-12 sm:py-14">
+      <div class="text-center max-w-lg mx-auto mb-8">
+        <p class="uppercase tracking-[0.22em] text-xs text-gold mb-2">Katılım Bildirimi</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink">LCV</h2>
+        <p class="text-sm text-muted mt-2">
+          Afra &amp; Arif’in söz törenine katılım durumunuzu aşağıdan paylaşabilirsiniz.
+        </p>
+      </div>
+
+      <form id="rsvp-form" class="max-w-xl mx-auto space-y-5" novalidate>
+        <div>
+          <label for="guest-name" class="block text-xs uppercase tracking-wider text-muted mb-2">
+            Ad Soyad *
+          </label>
+          <input
+            type="text"
+            id="guest-name"
+            name="guestName"
+            required
+            placeholder="Örn. Zeynep Demir"
+            class="w-full rounded-2xl border border-borderSoft bg-white/90 px-4 py-3.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-sage/40"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="attendance" class="block text-xs uppercase tracking-wider text-muted mb-2">
+              Katılım Durumu
+            </label>
+            <select
+              id="attendance"
+              name="attendance"
+              class="w-full rounded-2xl border border-borderSoft bg-white/90 px-4 py-3.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40"
+            >
+              <option value="Evet, katılacağım">Evet, seve seve katılacağım</option>
+              <option value="Maalesef katılamayacağım">Maalesef katılamayacağım</option>
+              <option value="Henüz net değil">Henüz net değil</option>
             </select>
           </div>
 
           <div>
-            <label for="note">Notunuz (İsteğe bağlı)</label>
-            <textarea id="note" name="note" rows="3" placeholder="Çifte iletmek istediğiniz güzel bir not..."></textarea>
+            <label for="guests-count" class="block text-xs uppercase tracking-wider text-muted mb-2">
+              Kişi Sayısı
+            </label>
+            <select
+              id="guests-count"
+              name="guestsCount"
+              class="w-full rounded-2xl border border-borderSoft bg-white/90 px-4 py-3.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40"
+            >
+              <option value="1">1 Kişi</option>
+              <option value="2" selected>2 Kişi</option>
+              <option value="3">3 Kişi</option>
+              <option value="4">4 Kişi</option>
+            </select>
           </div>
+        </div>
 
-          <button class="btn btn-primary" type="submit">Yanıtı Kaydet</button>
-          <div class="status" id="rsvpStatus" role="status"></div>
-        </form>
-      </section>
-    </article>
+        <div>
+          <label for="guest-note" class="block text-xs uppercase tracking-wider text-muted mb-2">
+            Notunuz / Dileğiniz
+          </label>
+          <textarea
+            id="guest-note"
+            name="guestNote"
+            rows="3"
+            placeholder="Afra ve Arif’e iletmek istediğiniz güzel bir not..."
+            class="w-full rounded-2xl border border-borderSoft bg-white/90 px-4 py-3.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-sage/40"
+          ></textarea>
+        </div>
 
-    <footer>Afra &amp; Arif · Dijital Düğün Davetiyesi</footer>
+        <button
+          type="submit"
+          class="w-full py-4 rounded-full bg-sage text-white text-sm font-medium tracking-wide hover:bg-sageDark transition-colors cursor-pointer"
+        >
+          LCV Yanıtını Gönder
+        </button>
+      </form>
+
+      <!-- Inline Confirmation / Feedback Box (no alert()) -->
+      <div
+        id="rsvp-feedback"
+        role="status"
+        aria-live="polite"
+        class="hidden max-w-xl mx-auto mt-6 rounded-2xl border border-sage/35 bg-sage/10 p-5 text-center space-y-3"
+      >
+        <div>
+          <p id="rsvp-feedback-title" class="font-serif text-2xl text-ink mb-1"></p>
+          <p id="rsvp-feedback-detail" class="text-sm text-muted"></p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+          <a
+            id="whatsapp-rsvp-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-sage text-white text-xs sm:text-sm font-medium hover:bg-sageDark transition-colors"
+          >
+            WhatsApp ile Gönder
+          </a>
+          <button
+            type="button"
+            id="copy-rsvp-btn"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-full border border-borderSoft bg-white text-ink text-xs sm:text-sm font-medium hover:bg-cream transition-colors cursor-pointer"
+          >
+            Özeti Kopyala
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <footer class="border-t border-borderSoft py-10 text-center px-4">
+    <p class="font-serif text-2xl text-ink">Afra &amp; Arif</p>
+    <p class="text-xs text-muted mt-1">Söz Davetiyesi • 30.01.2027</p>
+  </footer>
+
   <script>
-    // Hedef tarihi buradan güncelleyebilirsin
-    const targetDate = new Date("2027-06-20T19:30:00+03:00").getTime();
+    (function () {
+      'use strict';
 
-    const els = {
-      days: document.getElementById("days"),
-      hours: document.getElementById("hours"),
-      minutes: document.getElementById("minutes"),
-      seconds: document.getElementById("seconds")
-    };
+      // 1. Countdown Timer to 30 January 2027, 13:00
+      const targetDate = new Date('2027-01-30T13:00:00+03:00').getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
 
-    function updateCountdown() {
-      const diff = Math.max(0, targetDate - Date.now());
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetDate - now);
 
-      els.days.textContent = String(d).padStart(2, "0");
-      els.hours.textContent = String(h).padStart(2, "0");
-      els.minutes.textContent = String(m).padStart(2, "0");
-      els.seconds.textContent = String(s).padStart(2, "0");
-    }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    document.getElementById("copyAddrBtn").addEventListener("click", async () => {
-      const text = document.getElementById("addressText").textContent.trim();
-      const btn = document.getElementById("copyAddrBtn");
-      try {
-        await navigator.clipboard.writeText(text);
-        btn.textContent = "Kopyalandı";
-        setTimeout(() => (btn.textContent = "Adresi Kopyala"), 1800);
-      } catch {
-        btn.textContent = "Kopyalanamadı";
+        elDays.textContent = String(days).padStart(2, '0');
+        elHours.textContent = String(hours).padStart(2, '0');
+        elMinutes.textContent = String(minutes).padStart(2, '0');
+        elSeconds.textContent = String(seconds).padStart(2, '0');
       }
-    });
 
-    const form = document.getElementById("rsvpForm");
-    const statusBox = document.getElementById("rsvpStatus");
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("guestName").value.trim();
-      const count = document.getElementById("guestCount").value;
-      const attendance = document.getElementById("attendance").value;
+      // 2. Copy Address Button with execCommand fallback for iframe safety
+      const copyBtn = document.getElementById('copy-address-btn');
+      const copyLabel = document.getElementById('copy-label');
+      const addressText = document.getElementById('venue-address').textContent.trim();
 
-      const responses = JSON.parse(localStorage.getItem("afra_arif_rsvp") || "[]");
-      responses.push({ name, count, attendance, at: new Date().toISOString() });
-      localStorage.setItem("afra_arif_rsvp", JSON.stringify(responses));
+      copyBtn.addEventListener('click', function () {
+        let copied = false;
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = addressText;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'absolute';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        } catch (err) {
+          copied = false;
+        }
 
-      statusBox.textContent = `Teşekkürler ${name}! Kaydınız alındı (${attendance}, ${count} kişi).`;
-      statusBox.classList.add("show");
-      form.reset();
-    });
+        if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addressText).catch(function () {});
+        }
+
+        copyLabel.textContent = 'Kopyalandı ✓';
+        setTimeout(function () {
+          copyLabel.textContent = 'Adresi Kopyala';
+        }, 2200);
+      });
+
+      // 3. Kız Tarafı RSVP Form Submission with localStorage & Share Summary
+      const rsvpForm = document.getElementById('rsvp-form');
+      const feedbackBox = document.getElementById('rsvp-feedback');
+      const feedbackTitle = document.getElementById('rsvp-feedback-title');
+      const feedbackDetail = document.getElementById('rsvp-feedback-detail');
+      const whatsappLink = document.getElementById('whatsapp-rsvp-link');
+      const copyRsvpBtn = document.getElementById('copy-rsvp-btn');
+      let latestSummary = '';
+
+      function copyTextSafe(text) {
+        let copied = false;
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'absolute';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        } catch (err) {
+          copied = false;
+        }
+        if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+      }
+
+      copyRsvpBtn.addEventListener('click', function () {
+        if (!latestSummary) return;
+        copyTextSafe(latestSummary);
+        copyRsvpBtn.textContent = 'Kopyalandı ✓';
+        setTimeout(function () {
+          copyRsvpBtn.textContent = 'Özeti Kopyala';
+        }, 2000);
+      });
+
+      rsvpForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const nameInput = document.getElementById('guest-name');
+        const attendanceInput = document.getElementById('attendance');
+        const countInput = document.getElementById('guests-count');
+        const noteInput = document.getElementById('guest-note');
+
+        const guestName = nameInput.value.trim();
+        feedbackBox.classList.remove('hidden');
+
+        if (!guestName) {
+          feedbackTitle.textContent = 'Lütfen Ad Soyad Girin';
+          feedbackDetail.textContent = 'LCV yanıtınızı kaydedebilmemiz için isminizi yazmanız yeterlidir.';
+          whatsappLink.classList.add('hidden');
+          copyRsvpBtn.classList.add('hidden');
+          nameInput.focus();
+          return;
+        }
+
+        const statusText = attendanceInput.value;
+        const countText = countInput.value;
+        const noteText = noteInput.value.trim();
+
+        const record = {
+          side: 'LCV',
+          families: 'TANRIVERDİ Ailesi & KESKİN Ailesi',
+          guestName: guestName,
+          attendance: statusText,
+          guestsCount: countText,
+          note: noteText,
+          event: 'Afra & Arif Söz Davetiyesi (30.01.2027)',
+          savedAt: new Date().toISOString(),
+        };
+
+        try {
+          const existing = JSON.parse(localStorage.getItem('afra_arif_lcv') || '[]');
+          existing.push(record);
+          localStorage.setItem('afra_arif_lcv', JSON.stringify(existing));
+        } catch (err) {
+          // Ignore storage quota/private mode errors
+        }
+
+        latestSummary =
+          'LCV - Afra & Arif Söz Davetiyesi (30.01.2027): ' +
+          guestName +
+          ' | ' +
+          statusText +
+          ' | ' +
+          countText +
+          ' kişi' +
+          (noteText ? ' | Not: ' + noteText : '');
+
+        feedbackTitle.textContent = 'Teşekkür ederiz, ' + guestName + '!';
+        feedbackDetail.textContent =
+          'LCV • Durum: ' +
+          statusText +
+          ' • Kişi sayısı: ' +
+          countText +
+          (noteText ? ' • Notunuz: “' + noteText + '”' : '');
+
+        whatsappLink.href = 'https://wa.me/?text=' + encodeURIComponent(latestSummary);
+        whatsappLink.classList.remove('hidden');
+        copyRsvpBtn.classList.remove('hidden');
+
+        rsvpForm.reset();
+      });
+
+      // 4. IntersectionObserver for Smooth Scroll Reveals
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+    })();
   </script>
 </body>
 </html>
