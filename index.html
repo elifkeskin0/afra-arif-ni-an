@@ -9,7 +9,7 @@
   <style>
     :root {
       --bg: #f6efe9;
-      --card: rgba(255, 252, 249, 0.84);
+      --card: rgba(255, 252, 249, 0.86);
       --text: #362e2b;
       --muted: #786a64;
       --accent: #a67c68;
@@ -109,19 +109,11 @@
       background: linear-gradient(to bottom, rgba(166, 124, 104, 0.55), transparent);
     }
     @keyframes balloonRise {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, 0, -80px) rotateY(-12deg) scale(0.86);
-      }
+      0% { opacity: 0; transform: translate3d(0, 0, -80px) rotateY(-12deg) scale(0.86); }
       12% { opacity: 0.88; }
-      50% {
-        transform: translate3d(var(--drift, 28px), -55vh, 45px) rotateY(14deg) scale(1);
-      }
+      50% { transform: translate3d(var(--drift, 28px), -55vh, 45px) rotateY(14deg) scale(1); }
       88% { opacity: 0.78; }
-      100% {
-        opacity: 0;
-        transform: translate3d(calc(var(--drift, 28px) * -0.6), -122vh, 20px) rotateY(-8deg) scale(0.95);
-      }
+      100% { opacity: 0; transform: translate3d(calc(var(--drift, 28px) * -0.6), -122vh, 20px) rotateY(-8deg) scale(0.95); }
     }
 
     /* Yumuşak Işık Süzmesi */
@@ -207,5 +199,356 @@
       transition: background 0.2s ease, transform 0.2s ease;
     }
     .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
-    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap:
-               
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0 22px; }
+    .link-btn {
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 8px; }
+    .box { background: rgba(248, 243, 238, 0.78); border: 1px solid var(--border); border-radius: 12px; padding: 12px 6px; }
+    .box span { display: block; font-size: 1.45rem; font-weight: 700; }
+    .box small { color: var(--muted); font-size: 0.78rem; }
+    form { display: grid; gap: 12px; text-align: left; margin-top: 12px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.92);
+    }
+    .status { margin-top: 12px; font-size: 0.95rem; color: var(--accent-dark); min-height: 22px; }
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 20;
+      background: rgba(255, 252, 249, 0.92);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(54, 46, 43, 0.1);
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="bg-scene" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <div class="balloon-layer" id="balloonLayer" aria-hidden="true"></div>
+  <div class="light-beam" aria-hidden="true"></div>
+
+  <button class="music-btn" id="musicBtn" type="button" onclick="toggleSound()">🔇 Ses Aç</button>
+
+  <section class="screen" id="cover">
+    <div class="card">
+      <div class="tag">Davetlisiniz</div>
+      <h1>Afra &amp; Arif</h1>
+      <p class="sub">Söz Törenimiz · 30 Ocak 2027</p>
+      <button class="btn" type="button" onclick="openInvite()">Davetiyeyi Aç</button>
+    </div>
+  </section>
+
+  <main class="screen hidden" id="invite">
+    <div class="card">
+      <div class="tag">Söz Davetiyesi</div>
+      <h2>Afra &amp; Arif</h2>
+      <p class="sub">Bu özel günümüzü sizinle paylaşmaktan mutluluk duyarız.</p>
+
+      <div class="meta">
+        <div><strong>Tarih:</strong> 30 Ocak 2027</div>
+        <div><strong>Mekan:</strong> Via Event Davet Evi</div>
+        <div><strong>Adres:</strong> Yükseltepe Mahallesi, 1572. Caddesi No: 29, Keçiören / Ankara</div>
+      </div>
+
+      <div class="actions">
+        <a class="link-btn" target="_blank" rel="noopener"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Afra+%26+Arif+S%C3%B6z+T%C3%B6reni&dates=20270130T160000/20270130T210000&location=Via+Event+Davet+Evi,+Y%C3%BCkseltepe+Mah.+1572.+Cd.+No:29,+Ke%C3%A7i%C3%B6ren,+Ankara">
+          Takvime Ekle
+        </a>
+        <a class="link-btn" target="_blank" rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=Via+Event+Davet+Evi+Y%C3%BCkseltepe+Mahallesi+1572.+Caddesi+No+29+Ke%C3%A7i%C3%B6ren+Ankara">
+          Haritada Gör
+        </a>
+      </div>
+
+      <div class="countdown">
+        <div class="box"><span id="days">00</span><small>Gün</small></div>
+        <div class="box"><span id="hours">00</span><small>Saat</small></div>
+        <div class="box"><span id="minutes">00</span><small>Dakika</small></div>
+        <div class="box"><span id="seconds">00</span><small>Saniye</small></div>
+      </div>
+
+      <h3>Katılım Bildirimi (LCV)</h3>
+      <form id="rsvpForm">
+        <input type="text" id="fullName" placeholder="Adınız Soyadınız" required />
+        <select id="attendance">
+          <option value="Katılacağım">Katılacağım</option>
+          <option value="Katılamayacağım">Katılamayacağım</option>
+        </select>
+        <input type="number" id="guestCount" min="1" max="15" value="1" placeholder="Kişi sayısı" required />
+        <textarea id="note" rows="3" placeholder="Notunuz (isteğe bağlı)"></textarea>
+        <button class="btn" type="submit">Cevabı Gönder</button>
+      </form>
+      <div class="status" id="statusMsg"></div>
+    </div>
+  </main>
+
+  <noscript>
+    <div style="padding:24px;text-align:center;font-family:Georgia,serif;">
+      Afra &amp; Arif — Söz Davetiyesi · 30 Ocak 2027 · Via Event Davet Evi, Keçiören / Ankara
+    </div>
+  </noscript>
+
+  <script>
+    const SHEETS_WEBHOOK_URL = "";
+    const musicBtn = document.getElementById("musicBtn");
+    const balloonLayer = document.getElementById("balloonLayer");
+
+    let audioCtx = null;
+    let musicTimer = null;
+    let balloonTimer = null;
+    let isPlaying = false;
+
+    const balloonPalette = ["#e8c6be", "#d8c7e0", "#f3e2c7", "#ffffff", "#dfb2a8"];
+
+    function createBalloon() {
+      const b = document.createElement("div");
+      b.className = "balloon";
+      const size = 44 + Math.random() * 44;
+      const dur = 9.5 + Math.random() * 6.5;
+      const drift = (Math.random() > 0.5 ? 1 : -1) * (24 + Math.random() * 46);
+      const color = balloonPalette[Math.floor(Math.random() * balloonPalette.length)];
+
+      b.style.left = (4 + Math.random() * 92) + "%";
+      b.style.setProperty("--size", size + "px");
+      b.style.setProperty("--dur", dur + "s");
+      b.style.setProperty("--drift", drift + "px");
+      b.style.setProperty("--color", color);
+
+      balloonLayer.appendChild(b);
+      setTimeout(() => b.remove(), dur * 1000 + 300);
+    }
+
+    function startBalloons() {
+      clearInterval(balloonTimer);
+      for (let i = 0; i < 8; i++) {
+        setTimeout(createBalloon, i * 260);
+      }
+      balloonTimer = setInterval(createBalloon, 1150);
+    }
+
+    const weddingSequence = [
+      { pad: [261.63, 329.63, 392.00], bass: 130.81, notes: [523.25, 493.88, 392.00, 440.00, 392.00, 329.63], stepMs: 760 },
+      { pad: [220.00, 261.63, 329.63], bass: 110.00, notes: [440.00, 392.00, 329.63, 392.00, 329.63, 261.63], stepMs: 760 },
+      { pad: [174.61, 220.00, 261.63], bass: 87.31,  notes: [349.23, 329.63, 261.63, 329.63, 293.66, 261.63], stepMs: 760 },
+      { pad: [196.00, 246.94, 392.00], bass: 98.00,  notes: [392.00, 329.63, 293.66, 329.63, 261.63, 246.94], stepMs: 820 }
+    ];
+
+    function initAudio() {
+      if (audioCtx) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextClass();
+
+      const delay = audioCtx.createDelay(1.2);
+      delay.delayTime.value = 0.42;
+
+      const feedback = audioCtx.createGain();
+      feedback.gain.value = 0.34;
+
+      const wet = audioCtx.createGain();
+      wet.gain.value = 0.30;
+
+      const master = audioCtx.createGain();
+      master.gain.value = 0.36;
+
+      delay.connect(feedback);
+      feedback.connect(delay);
+      delay.connect(wet);
+      wet.connect(master);
+      master.connect(audioCtx.destination);
+
+      audioCtx._master = master;
+    }
+
+    function playStringPad(freqs, duration = 4.6) {
+      if (!audioCtx || !audioCtx._master) return;
+      const now = audioCtx.currentTime;
+
+      freqs.forEach((freq) => {
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(920, now);
+
+        const env = audioCtx.createGain();
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.035, now + 1.3);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        const osc = audioCtx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        osc.connect(filter);
+        filter.connect(env);
+        env.connect(audioCtx._master);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.08);
+      });
+    }
+
+    function playPianoVoice(freq, duration = 3.2, velocity = 0.10) {
+      if (!audioCtx || !audioCtx._master) return;
+      const now = audioCtx.currentTime;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1280, now);
+      filter.frequency.exponentialRampToValueAtTime(340, now + duration);
+
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(velocity, now + 0.06);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, now);
+
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const harm = audioCtx.createGain();
+      harm.gain.setValueAtTime(0.09, now);
+      harm.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+
+      osc1.connect(filter);
+      osc2.connect(harm);
+      harm.connect(filter);
+      filter.connect(env);
+      env.connect(audioCtx._master);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration + 0.06);
+      osc2.stop(now + duration + 0.06);
+    }
+
+    function playStep(barIdx = 0, noteIdx = 0) {
+      if (!isPlaying) return;
+      const bar = weddingSequence[barIdx % weddingSequence.length];
+
+      if (noteIdx === 0) {
+        playStringPad(bar.pad, (bar.stepMs * bar.notes.length) / 1000 + 0.7);
+        playPianoVoice(bar.bass, 4.4, 0.095);
+      }
+
+      playPianoVoice(bar.notes[noteIdx], 3.1, 0.095);
+
+      const nextNote = noteIdx + 1;
+      const nextBar = nextNote >= bar.notes.length ? barIdx + 1 : barIdx;
+      const wrappedNote = nextNote >= bar.notes.length ? 0 : nextNote;
+
+      musicTimer = setTimeout(() => playStep(nextBar, wrappedNote), bar.stepMs);
+    }
+
+    async function startSound() {
+      initAudio();
+      if (audioCtx.state === "suspended") {
+        await audioCtx.resume();
+      }
+      clearTimeout(musicTimer);
+      isPlaying = true;
+      musicBtn.textContent = "🔊 Ses Kapat";
+      playStep(0, 0);
+    }
+
+    function stopSound() {
+      isPlaying = false;
+      clearTimeout(musicTimer);
+      musicBtn.textContent = "🔇 Ses Aç";
+    }
+
+    function toggleSound() {
+      if (isPlaying) stopSound();
+      else startSound();
+    }
+
+    function openInvite() {
+      document.getElementById("cover").classList.add("hidden");
+      document.getElementById("invite").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      startBalloons();
+      startSound();
+    }
+
+    const targetDate = new Date("2027-01-30T19:00:00+03:00").getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const STORAGE_KEY = "lcv_afra_arif_2027";
+    const form = document.getElementById("rsvpForm");
+    const statusMsg = document.getElementById("statusMsg");
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      statusMsg.textContent = "Bu cihazdaki son kaydınız: " + saved;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("fullName").value.trim(),
+        attendance: document.getElementById("attendance").value,
+        guests: document.getElementById("guestCount").value,
+        note: document.getElementById("note").value.trim(),
+        submittedAt: new Date().toISOString()
+      };
+      const summary = `${payload.name} — ${payload.attendance} (${payload.guests} kişi)`;
+      localStorage.setItem(STORAGE_KEY, summary);
+
+      if (SHEETS_WEBHOOK_URL) {
+        try {
+          await fetch(SHEETS_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          statusMsg.textContent = "Teşekkürler, yanıtınız kaydedildi: " + summary;
+          return;
+        } catch (err) {
+          statusMsg.textContent = "Bağlantı hatası oluştu; yanıt bu cihazda saklandı.";
+          return;
+        }
+      }
+
+      statusMsg.textContent = "Yanıtınız kaydedildi: " + summary;
+    });
+  </script>
+</body>
+</html>
