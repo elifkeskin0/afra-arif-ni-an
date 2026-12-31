@@ -3,505 +3,516 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Afra &amp; Arif — Söz Davetiyesi</title>
-  <meta property="og:title" content="Afra &amp; Arif — Söz Davetiyesi" />
-  <meta property="og:description" content="30 Ocak 2027 · 13.00 · Via Event Davet Evi, Keçiören / Ankara" />
+  <title>Afra &amp; Arif — Düğün Davetiyesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --card: rgba(255, 252, 249, 0.86);
-      --text: #2f2a29;
-      --muted: #6e6462;
-      --accent: #9c7666;
-      --accent-dark: #7f5d4f;
-      --border: rgba(226, 214, 210, 0.92);
+      --bg: #f6f3ee;
+      --card: #fcfbf9;
+      --ink: #27302a;
+      --muted: #647068;
+      --sage: #6f8273;
+      --sage-soft: #e6ece7;
+      --gold: #b89b6a;
+      --border: rgba(39, 48, 42, 0.12);
+      --shadow: 0 22px 60px rgba(39, 48, 42, 0.08);
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      min-height: 100vh;
-      font-family: Georgia, "Times New Roman", serif;
-      color: var(--text);
-      line-height: 1.65;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
       background:
-        radial-gradient(circle at 20% 18%, rgba(255, 214, 234, 0.65), transparent 48%),
-        radial-gradient(circle at 82% 22%, rgba(206, 224, 255, 0.65), transparent 50%),
-        radial-gradient(circle at 50% 88%, rgba(255, 234, 198, 0.65), transparent 55%),
-        linear-gradient(155deg, #1b1826 0%, #272236 52%, #1d1b29 100%);
-      position: relative;
-      overflow-x: hidden;
+        radial-gradient(circle at 12% 8%, rgba(111, 130, 115, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(184, 155, 106, 0.14), transparent 45%),
+        var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    #snowCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
     }
 
-    .screen {
-      position: relative;
-      z-index: 2;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-    }
     .card {
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      max-width: 560px;
       background: var(--card);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 42px 28px;
-      text-align: center;
-      box-shadow:
-        0 24px 60px rgba(10, 8, 18, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      animation: fadeUp 0.8s ease;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .tag { font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
-    h1 { font-size: 2.35rem; margin: 10px 0 6px; font-weight: 500; }
-    h2 { font-size: 1.9rem; margin: 8px 0; font-weight: 500; }
-    h3 { font-size: 1.2rem; margin: 24px 0 8px; font-weight: 500; }
-    .sub { color: var(--muted); margin: 0 0 18px; }
-    .meta {
-      background: rgba(248, 245, 243, 0.84);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin: 18px 0;
-      font-size: 0.96rem;
-    }
-    .btn {
+
+    .hero {
       position: relative;
-      z-index: 4;
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      border-radius: 999px;
-      padding: 13px 26px;
-      font-size: 1rem;
-      font-family: inherit;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-      transition: background 0.2s ease, transform 0.2s ease;
+      padding: 64px 32px 54px;
+      text-align: center;
+      background:
+        linear-gradient(180deg, rgba(111, 130, 115, 0.09) 0%, rgba(252, 251, 249, 0.96) 100%);
+      border-bottom: 1px solid var(--border);
     }
-    .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
-    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0 22px; }
-    .link-btn {
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.7;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .names {
+      margin-top: 18px;
+      font-size: clamp(44px, 9vw, 74px);
+      line-height: 1.02;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .names span {
+      display: block;
+      font-style: italic;
+      font-size: 0.56em;
+      color: var(--gold);
+      margin: 4px 0;
+    }
+
+    .hero-date {
+      margin-top: 22px;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      appearance: none;
       border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      padding: 10px 16px;
+      background: #fff;
+      color: var(--ink);
+      padding: 11px 18px;
       border-radius: 999px;
-      font-size: 0.92rem;
-      background: rgba(255, 255, 255, 0.9);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
-    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 8px; }
-    .box { background: rgba(248, 245, 243, 0.84); border: 1px solid var(--border); border-radius: 12px; padding: 12px 6px; }
-    .box span { display: block; font-size: 1.45rem; font-weight: 700; }
-    .box small { color: var(--muted); font-size: 0.78rem; }
-    form { display: grid; gap: 12px; text-align: left; margin-top: 12px; }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(111, 130, 115, 0.45);
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+
+    .btn-primary:hover {
+      background: #5e7062;
+    }
+
+    .section {
+      padding: 44px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 34px;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .families {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .box {
+      background: var(--sage-soft);
+      border: 1px solid rgba(111, 130, 115, 0.18);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .box-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .box-value {
+      margin-top: 6px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 24px;
+      color: var(--ink);
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .cd-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 10px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 38px;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .cd-lbl {
+      margin-top: 6px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .detail-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .detail-card p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    form {
+      max-width: 540px;
+      margin: 24px auto 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
     input, select, textarea {
       width: 100%;
       padding: 12px 14px;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      background: #fff;
       font-family: inherit;
-      font-size: 1rem;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.95);
+      font-size: 14px;
+      color: var(--ink);
     }
-    .status { margin-top: 12px; font-size: 0.95rem; color: var(--accent-dark); min-height: 22px; }
-    .music-btn {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 20;
-      background: rgba(255, 252, 249, 0.94);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(10, 8, 18, 0.22);
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(111, 130, 115, 0.28);
+      border-color: var(--sage);
     }
-    .hidden { display: none; }
+
+    .status {
+      margin-top: 6px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--sage-soft);
+      color: var(--ink);
+      font-size: 14px;
+      display: none;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .families, .details-grid, .row-2 {
+        grid-template-columns: 1fr;
+      }
+      .countdown {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero, .section {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
   </style>
 </head>
 <body>
-  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <main class="wrap">
+    <article class="card">
+      <header class="hero">
+        <div class="eyebrow">Nikâh &amp; Düğün Davetiyesi</div>
+        <h1 class="names">Afra <span>&amp;</span> Arif</h1>
+        <p class="hero-date">20 Haziran 2027 · Cumartesi · Saat 19:30</p>
+        <nav class="nav" aria-label="Davetiye bölümleri">
+          <a class="btn btn-primary" href="#rsvp">LCV Bildir</a>
+          <a class="btn" href="#detaylar">Tarih &amp; Mekân</a>
+          <a class="btn" href="#geri-sayim">Geri Sayım</a>
+        </nav>
+      </header>
 
-  <button class="music-btn" id="musicBtn" type="button">🔇 Ses Aç</button>
+      <section class="section">
+        <h2 class="section-title">Birlikte Yeni Bir Hayata</h2>
+        <p class="lead">
+          Ailelerimizin ve sevdiklerimizin şahitliğinde çıktığımız bu mutlu yolculukta,
+          sizleri de aramızda görmekten büyük onur ve mutluluk duyarız.
+        </p>
 
-  <section class="screen" id="cover">
-    <div class="card">
-      <div class="tag">Davetlisiniz</div>
-      <h1>Afra &amp; Arif</h1>
-      <p class="sub">Söz Törenimiz · 30 Ocak 2027 · 13.00</p>
-      <button class="btn" id="openBtn" type="button" onclick="openInvite()">Davetiyeyi Aç</button>
-    </div>
-  </section>
+        <div class="families">
+          <div class="box">
+            <div class="box-label">Kız Ailesi</div>
+            <div class="box-value">Afra’nın Ailesi</div>
+          </div>
+          <div class="box">
+            <div class="box-label">Erkek Ailesi</div>
+            <div class="box-value">Arif’in Ailesi</div>
+          </div>
+        </div>
+      </section>
 
-  <main class="screen hidden" id="invite">
-    <div class="card">
-      <div class="tag">Söz Davetiyesi</div>
-      <h2>Afra &amp; Arif</h2>
-      <p class="sub">Bu özel günümüzü sizinle paylaşmaktan mutluluk duyarız.</p>
+      <section class="section" id="geri-sayim">
+        <h2 class="section-title">Büyük Güne Kalan Süre</h2>
+        <div class="countdown" aria-live="polite">
+          <div class="cd-item">
+            <div class="cd-num" id="days">00</div>
+            <div class="cd-lbl">Gün</div>
+          </div>
+          <div class="cd-item">
+            <div class="cd-num" id="hours">00</div>
+            <div class="cd-lbl">Saat</div>
+          </div>
+          <div class="cd-item">
+            <div class="cd-num" id="minutes">00</div>
+            <div class="cd-lbl">Dakika</div>
+          </div>
+          <div class="cd-item">
+            <div class="cd-num" id="seconds">00</div>
+            <div class="cd-lbl">Saniye</div>
+          </div>
+        </div>
+      </section>
 
-      <div class="meta">
-        <div><strong>Tarih:</strong> 30 Ocak 2027 · 13.00</div>
-        <div><strong>Mekan:</strong> Via Event Davet Evi</div>
-        <div><strong>Adres:</strong> Yükseltepe Mahallesi, 1572. Caddesi No: 29, Keçiören / Ankara</div>
-      </div>
+      <section class="section" id="detaylar">
+        <h2 class="section-title">Tarih &amp; Mekân Bilgileri</h2>
+        <div class="details-grid">
+          <div class="detail-card">
+            <div class="box-label">Tören Zamanı</div>
+            <h3 class="serif" style="font-size:26px; margin-top:4px;">20 Haziran 2027</h3>
+            <p>Kokteyl: 19:00 · Nikâh &amp; Eğlence: 19:30</p>
+          </div>
+          <div class="detail-card">
+            <div class="box-label">Mekân &amp; Adres</div>
+            <h3 class="serif" style="font-size:26px; margin-top:4px;">Bahçe Davet Evi</h3>
+            <p id="addressText">Örnek Mah. Atatürk Cad. No: 12, Merkez</p>
+            <div class="actions-row">
+              <button class="btn" type="button" id="copyAddrBtn">Adresi Kopyala</button>
+              <a
+                class="btn"
+                href="https://maps.google.com/?q=Bahce+Davet+Evi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Haritada Aç</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <div class="actions">
-        <a class="link-btn" target="_blank" rel="noopener"
-           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Afra+%26+Arif+S%C3%B6z+T%C3%B6reni&dates=20270130T100000/20270130T150000&location=Via+Event+Davet+Evi,+Y%C3%BCkseltepe+Mah.+1572.+Cd.+No:29,+Ke%C3%A7i%C3%B6ren,+Ankara">
-          Takvime Ekle
-        </a>
-        <a class="link-btn" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/search/?api=1&query=Via+Event+Davet+Evi+Y%C3%BCkseltepe+Mahallesi+1572.+Caddesi+No+29+Ke%C3%A7i%C3%B6ren+Ankara">
-          Haritada Gör
-        </a>
-      </div>
+      <section class="section" id="rsvp">
+        <h2 class="section-title">LCV (Katılım Bildirimi)</h2>
+        <p class="lead">Lütfen katılım durumunuzu en geç 1 Haziran 2027 tarihine kadar paylaşınız.</p>
 
-      <div class="countdown">
-        <div class="box"><span id="days">00</span><small>Gün</small></div>
-        <div class="box"><span id="hours">00</span><small>Saat</small></div>
-        <div class="box"><span id="minutes">00</span><small>Dakika</small></div>
-        <div class="box"><span id="seconds">00</span><small>Saniye</small></div>
-      </div>
+        <form id="rsvpForm">
+          <div class="row-2">
+            <div>
+              <label for="guestName">Ad Soyad</label>
+              <input id="guestName" name="guestName" type="text" required placeholder="Adınız Soyadınız" />
+            </div>
+            <div>
+              <label for="guestCount">Kişi Sayısı</label>
+              <select id="guestCount" name="guestCount">
+                <option value="1">1 Kişi</option>
+                <option value="2" selected>2 Kişi</option>
+                <option value="3">3 Kişi</option>
+                <option value="4">4 Kişi</option>
+              </select>
+            </div>
+          </div>
 
-      <h3>Katılım Bildirimi (LCV)</h3>
-      <form id="rsvpForm">
-        <input type="text" id="fullName" placeholder="Adınız Soyadınız" required />
-        <select id="attendance">
-          <option value="Katılacağım">Katılacağım</option>
-          <option value="Katılamayacağım">Katılamayacağım</option>
-        </select>
-        <input type="number" id="guestCount" min="1" max="15" value="1" placeholder="Kişi sayısı" required />
-        <textarea id="note" rows="3" placeholder="Notunuz (isteğe bağlı)"></textarea>
-        <button class="btn" type="submit">Cevabı Gönder</button>
-      </form>
-      <div class="status" id="statusMsg"></div>
-    </div>
+          <div>
+            <label for="attendance">Katılım Durumu</label>
+            <select id="attendance" name="attendance">
+              <option value="Katılıyorum">Evet, mutlulukla katılıyorum</option>
+              <option value="Katılamıyorum">Maalesef katılamıyorum</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="note">Notunuz (İsteğe bağlı)</label>
+            <textarea id="note" name="note" rows="3" placeholder="Çifte iletmek istediğiniz güzel bir not..."></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Yanıtı Kaydet</button>
+          <div class="status" id="rsvpStatus" role="status"></div>
+        </form>
+      </section>
+    </article>
+
+    <footer>Afra &amp; Arif · Dijital Düğün Davetiyesi</footer>
   </main>
 
   <script>
-    const SHEETS_WEBHOOK_URL = "";
-    const musicBtn = document.getElementById("musicBtn");
-    const openBtn = document.getElementById("openBtn");
+    // Hedef tarihi buradan güncelleyebilirsin
+    const targetDate = new Date("2027-06-20T19:30:00+03:00").getTime();
 
-    function openInvite() {
-      const cover = document.getElementById("cover");
-      const invite = document.getElementById("invite");
-      if (cover) cover.classList.add("hidden");
-      if (invite) invite.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      startSound();
-    }
-    window.openInvite = openInvite;
+    const els = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds")
+    };
 
-    if (openBtn) {
-      openBtn.addEventListener("click", openInvite);
-    }
-
-    /* Renkli LED şeklinde yoğun kar tanesi yağışı */
-    const canvas = document.getElementById("snowCanvas");
-    const ctx = canvas ? canvas.getContext("2d") : null;
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let flakes = [];
-    let windPhase = 0;
-
-    const ledColors = ["#ff4d94", "#ffd166", "#4cc9f0", "#b5179e", "#52b788", "#ff7b54"];
-
-    function resizeSnow() {
-      if (!canvas || !ctx) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function createLedFlake() {
-      const tier = Math.random();
-      const size = tier < 0.45 ? (7 + Math.random() * 6) : (tier < 0.85 ? (12 + Math.random() * 8) : (19 + Math.random() * 9));
-      return {
-        x: Math.random() * width,
-        y: Math.random() * height,
-        size,
-        vy: 0.75 + (size / 22) * 1.45,
-        vx: (Math.random() - 0.5) * 0.55,
-        rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.024,
-        phase: Math.random() * Math.PI * 2,
-        color: ledColors[Math.floor(Math.random() * ledColors.length)],
-        alpha: 0.72 + Math.random() * 0.28
-      };
-    }
-
-    function drawSnowflakeLED(f) {
-      if (!ctx) return;
-      ctx.save();
-      ctx.translate(f.x, f.y);
-      ctx.rotate(f.rot);
-      ctx.globalAlpha = f.alpha * (0.78 + 0.22 * Math.sin(f.phase * 2));
-      ctx.strokeStyle = f.color;
-      ctx.fillStyle = "#ffffff";
-      ctx.shadowColor = f.color;
-      ctx.shadowBlur = Math.max(9, f.size * 0.95);
-      ctx.lineWidth = Math.max(1.3, f.size * 0.11);
-      ctx.lineCap = "round";
-
-      const r = f.size;
-      for (let i = 0; i < 6; i++) {
-        ctx.save();
-        ctx.rotate((i * Math.PI) / 3);
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, -r);
-        ctx.moveTo(0, -r * 0.55);
-        ctx.lineTo(-r * 0.28, -r * 0.78);
-        ctx.moveTo(0, -r * 0.55);
-        ctx.lineTo(r * 0.28, -r * 0.78);
-        ctx.moveTo(0, -r * 0.28);
-        ctx.lineTo(-r * 0.2, -r * 0.44);
-        ctx.moveTo(0, -r * 0.28);
-        ctx.lineTo(r * 0.2, -r * 0.44);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(0, -r, Math.max(1.2, r * 0.12), 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-      ctx.restore();
-    }
-
-    function initSnow() {
-      if (!canvas || !ctx) return;
-      resizeSnow();
-      const count = Math.min(320, Math.max(150, Math.floor((width * height) / 5600)));
-      flakes = [];
-      for (let i = 0; i < count; i++) {
-        flakes.push(createLedFlake());
-      }
-    }
-
-    function drawSnow() {
-      if (!canvas || !ctx) return;
-      ctx.clearRect(0, 0, width, height);
-      windPhase += 0.008;
-      const wind = Math.sin(windPhase) * 0.45;
-
-      for (let i = 0; i < flakes.length; i++) {
-        const f = flakes[i];
-        f.phase += 0.025;
-        f.rot += f.vRot;
-        f.x += f.vx + Math.sin(f.phase) * 0.45 + wind;
-        f.y += f.vy;
-
-        if (f.y - f.size * 1.4 > height) {
-          f.y = -f.size * 1.4;
-          f.x = Math.random() * width;
-        }
-        if (f.x > width + 30) f.x = -30;
-        if (f.x < -30) f.x = width + 30;
-
-        drawSnowflakeLED(f);
-      }
-
-      requestAnimationFrame(drawSnow);
-    }
-
-    initSnow();
-    drawSnow();
-    window.addEventListener("resize", resizeSnow);
-
-    /* Çello ağırlıklı romantik müzik */
-    let audioCtx = null;
-    let musicTimer = null;
-    let isPlaying = false;
-
-    const celloSequence = [
-      { drone: 73.42, notes: [146.83, 220.00, 293.66, 277.18, 220.00, 185.00], stepMs: 760 },
-      { drone: 55.00, notes: [110.00, 164.81, 220.00, 207.65, 164.81, 138.59], stepMs: 760 },
-      { drone: 61.74, notes: [123.47, 185.00, 246.94, 220.00, 185.00, 146.83], stepMs: 760 },
-      { drone: 49.00, notes: [98.00,  146.83, 196.00, 185.00, 146.83, 123.47], stepMs: 800 }
-    ];
-
-    function initAudio() {
-      if (audioCtx) return;
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      audioCtx = new AudioContextClass();
-
-      const delay = audioCtx.createDelay(1.4);
-      delay.delayTime.value = 0.48;
-      const feedback = audioCtx.createGain();
-      feedback.gain.value = 0.36;
-      const wet = audioCtx.createGain();
-      wet.gain.value = 0.32;
-      const master = audioCtx.createGain();
-      master.gain.value = 0.42;
-
-      delay.connect(feedback);
-      feedback.connect(delay);
-      delay.connect(wet);
-      wet.connect(master);
-      master.connect(audioCtx.destination);
-      audioCtx._master = master;
-    }
-
-    function playCelloNote(freq, duration = 3.8, velocity = 0.14, isDrone = false) {
-      if (!audioCtx || !audioCtx._master) return;
-      const now = audioCtx.currentTime;
-
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(isDrone ? 260 : 620, now);
-      filter.frequency.linearRampToValueAtTime(isDrone ? 180 : 360, now + duration);
-
-      const env = audioCtx.createGain();
-      env.gain.setValueAtTime(0.0001, now);
-      env.gain.linearRampToValueAtTime(velocity, now + (isDrone ? 1.1 : 0.24));
-      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-      const bow = audioCtx.createOscillator();
-      bow.type = "sawtooth";
-      bow.frequency.setValueAtTime(freq, now);
-
-      const lfo = audioCtx.createOscillator();
-      const lfoGain = audioCtx.createGain();
-      lfo.frequency.setValueAtTime(4.8, now);
-      lfoGain.gain.setValueAtTime(isDrone ? 0.5 : 1.6, now);
-      lfo.connect(lfoGain);
-      lfoGain.connect(bow.frequency);
-
-      const sub = audioCtx.createOscillator();
-      sub.type = "sine";
-      sub.frequency.setValueAtTime(freq * 0.5, now);
-
-      const subGain = audioCtx.createGain();
-      subGain.gain.setValueAtTime(isDrone ? 0.35 : 0.12, now);
-
-      bow.connect(filter);
-      sub.connect(subGain);
-      subGain.connect(filter);
-      filter.connect(env);
-      env.connect(audioCtx._master);
-
-      bow.start(now);
-      sub.start(now);
-      lfo.start(now);
-      bow.stop(now + duration + 0.08);
-      sub.stop(now + duration + 0.08);
-      lfo.stop(now + duration + 0.08);
-    }
-
-    function playStep(barIdx = 0, noteIdx = 0) {
-      if (!isPlaying) return;
-      const bar = celloSequence[barIdx % celloSequence.length];
-      if (noteIdx === 0) {
-        playCelloNote(bar.drone, (bar.stepMs * bar.notes.length) / 1000 + 0.8, 0.11, true);
-      }
-      playCelloNote(bar.notes[noteIdx], 3.2, 0.13, false);
-
-      const nextNote = noteIdx + 1;
-      const nextBar = nextNote >= bar.notes.length ? barIdx + 1 : barIdx;
-      const wrappedNote = nextNote >= bar.notes.length ? 0 : nextNote;
-      musicTimer = setTimeout(() => playStep(nextBar, wrappedNote), bar.stepMs);
-    }
-
-    async function startSound() {
-      try {
-        initAudio();
-        if (audioCtx && audioCtx.state === "suspended") {
-          await audioCtx.resume();
-        }
-        clearTimeout(musicTimer);
-        isPlaying = true;
-        if (musicBtn) musicBtn.textContent = "🔊 Ses Kapat";
-        playStep(0, 0);
-      } catch (e) {}
-    }
-
-    function stopSound() {
-      isPlaying = false;
-      clearTimeout(musicTimer);
-      if (musicBtn) musicBtn.textContent = "🔇 Ses Aç";
-    }
-
-    if (musicBtn) {
-      musicBtn.addEventListener("click", () => {
-        if (isPlaying) stopSound();
-        else startSound();
-      });
-    }
-
-    const targetDate = new Date("2027-01-30T13:00:00+03:00").getTime();
     function updateCountdown() {
       const diff = Math.max(0, targetDate - Date.now());
-      document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-      document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      els.days.textContent = String(d).padStart(2, "0");
+      els.hours.textContent = String(h).padStart(2, "0");
+      els.minutes.textContent = String(m).padStart(2, "0");
+      els.seconds.textContent = String(s).padStart(2, "0");
     }
+
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    const STORAGE_KEY = "lcv_afra_arif_2027";
-    const form = document.getElementById("rsvpForm");
-    const statusMsg = document.getElementById("statusMsg");
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) statusMsg.textContent = "Bu cihazdaki son kaydınız: " + saved;
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const payload = {
-        name: document.getElementById("fullName").value.trim(),
-        attendance: document.getElementById("attendance").value,
-        guests: document.getElementById("guestCount").value,
-        note: document.getElementById("note").value.trim(),
-        submittedAt: new Date().toISOString()
-      };
-      const summary = `${payload.name} — ${payload.attendance} (${payload.guests} kişi)`;
-      localStorage.setItem(STORAGE_KEY, summary);
-      if (SHEETS_WEBHOOK_URL) {
-        try {
-          await fetch(SHEETS_WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          statusMsg.textContent = "Teşekkürler, yanıtınız kaydedildi: " + summary;
-          return;
-        } catch (err) {
-          statusMsg.textContent = "Bağlantı hatası oluştu; yanıt bu cihazda saklandı.";
-          return;
-        }
+    document.getElementById("copyAddrBtn").addEventListener("click", async () => {
+      const text = document.getElementById("addressText").textContent.trim();
+      const btn = document.getElementById("copyAddrBtn");
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Kopyalandı";
+        setTimeout(() => (btn.textContent = "Adresi Kopyala"), 1800);
+      } catch {
+        btn.textContent = "Kopyalanamadı";
       }
-      statusMsg.textContent = "Yanıtınız kaydedildi: " + summary;
+    });
+
+    const form = document.getElementById("rsvpForm");
+    const statusBox = document.getElementById("rsvpStatus");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const count = document.getElementById("guestCount").value;
+      const attendance = document.getElementById("attendance").value;
+
+      const responses = JSON.parse(localStorage.getItem("afra_arif_rsvp") || "[]");
+      responses.push({ name, count, attendance, at: new Date().toISOString() });
+      localStorage.setItem("afra_arif_rsvp", JSON.stringify(responses));
+
+      statusBox.textContent = `Teşekkürler ${name}! Kaydınız alındı (${attendance}, ${count} kişi).`;
+      statusBox.classList.add("show");
+      form.reset();
     });
   </script>
 </body>
