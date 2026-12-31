@@ -1,136 +1,345 @@
-<script>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afra &amp; Arif — Söz Davetiyesi</title>
+  <meta property="og:title" content="Afra &amp; Arif — Söz Davetiyesi" />
+  <meta property="og:description" content="30 Ocak 2027 · Via Event Davet Evi, Keçiören / Ankara" />
+  <style>
+    :root {
+      --bg: #f6efe9;
+      --card: rgba(255, 252, 249, 0.88);
+      --text: #362e2b;
+      --muted: #786a64;
+      --accent: #a67c68;
+      --accent-dark: #8c6350;
+      --border: rgba(226, 211, 202, 0.85);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      line-height: 1.65;
+      background-color: var(--bg);
+      position: relative;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 65% 55% at 10% 10%, rgba(235, 198, 192, 0.55), transparent 65%),
+        radial-gradient(ellipse 60% 50% at 90% 15%, rgba(255, 244, 224, 0.85), transparent 65%),
+        radial-gradient(ellipse 70% 55% at 85% 90%, rgba(212, 198, 222, 0.45), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 15% 88%, rgba(224, 198, 178, 0.45), transparent 65%),
+        repeating-linear-gradient(0deg, rgba(166, 124, 104, 0.03) 0px, rgba(166, 124, 104, 0.03) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(166, 124, 104, 0.025) 0px, rgba(166, 124, 104, 0.025) 1px, transparent 1px, transparent 4px);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(125deg, transparent 25%, rgba(255, 250, 240, 0.45) 48%, transparent 68%);
+      animation: lightSweep 14s ease-in-out infinite alternate;
+    }
+    @keyframes lightSweep {
+      0% { transform: translateX(-8%) translateY(-4%); opacity: 0.45; }
+      100% { transform: translateX(8%) translateY(4%); opacity: 0.85; }
+    }
+    .screen {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 42px 28px;
+      text-align: center;
+      box-shadow: 0 18px 44px rgba(54, 46, 43, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      animation: fadeUp 0.8s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tag { font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+    h1 { font-size: 2.35rem; margin: 10px 0 6px; font-weight: 500; }
+    h2 { font-size: 1.9rem; margin: 8px 0; font-weight: 500; }
+    h3 { font-size: 1.2rem; margin: 24px 0 8px; font-weight: 500; }
+    .sub { color: var(--muted); margin: 0 0 18px; }
+    .meta {
+      background: rgba(248, 243, 238, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 18px 0;
+      font-size: 0.96rem;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0 22px; }
+    .link-btn {
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 8px; }
+    .box { background: rgba(248, 243, 238, 0.78); border: 1px solid var(--border); border-radius: 12px; padding: 12px 6px; }
+    .box span { display: block; font-size: 1.45rem; font-weight: 700; }
+    .box small { color: var(--muted); font-size: 0.78rem; }
+    form { display: grid; gap: 12px; text-align: left; margin-top: 12px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .status { margin-top: 12px; font-size: 0.95rem; color: var(--accent-dark); min-height: 22px; }
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 20;
+      background: rgba(255, 252, 249, 0.92);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(54, 46, 43, 0.08);
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <button class="music-btn" id="musicBtn" type="button" onclick="togglePiano()">🎹 Piyano</button>
+
+  <section class="screen" id="cover">
+    <div class="card">
+      <div class="tag">Davetlisiniz</div>
+      <h1>Afra &amp; Arif</h1>
+      <p class="sub">Söz Törenimiz · 30 Ocak 2027</p>
+      <button class="btn" type="button" onclick="openInvite()">Davetiyeyi Aç</button>
+    </div>
+  </section>
+
+  <main class="screen hidden" id="invite">
+    <div class="card">
+      <div class="tag">Söz Davetiyesi</div>
+      <h2>Afra &amp; Arif</h2>
+      <p class="sub">Bu özel günümüzü sizinle paylaşmaktan mutluluk duyarız.</p>
+
+      <div class="meta">
+        <div><strong>Tarih:</strong> 30 Ocak 2027</div>
+        <div><strong>Mekan:</strong> Via Event Davet Evi</div>
+        <div><strong>Adres:</strong> Yükseltepe Mahallesi, 1572. Caddesi No: 29, Keçiören / Ankara</div>
+      </div>
+
+      <div class="actions">
+        <a class="link-btn" target="_blank" rel="noopener"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Afra+%26+Arif+S%C3%B6z+T%C3%B6reni&dates=20270130T160000/20270130T210000&location=Via+Event+Davet+Evi,+Y%C3%BCkseltepe+Mah.+1572.+Cd.+No:29,+Ke%C3%A7i%C3%B6ren,+Ankara">
+          Takvime Ekle
+        </a>
+        <a class="link-btn" target="_blank" rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=Via+Event+Davet+Evi+Y%C3%BCkseltepe+Mahallesi+1572.+Caddesi+No+29+Ke%C3%A7i%C3%B6ren+Ankara">
+          Haritada Gör
+        </a>
+      </div>
+
+      <div class="countdown">
+        <div class="box"><span id="days">00</span><small>Gün</small></div>
+        <div class="box"><span id="hours">00</span><small>Saat</small></div>
+        <div class="box"><span id="minutes">00</span><small>Dakika</small></div>
+        <div class="box"><span id="seconds">00</span><small>Saniye</small></div>
+      </div>
+
+      <h3>Katılım Bildirimi (LCV)</h3>
+      <form id="rsvpForm">
+        <input type="text" id="fullName" placeholder="Adınız Soyadınız" required />
+        <select id="attendance">
+          <option value="Katılacağım">Katılacağım</option>
+          <option value="Katılamayacağım">Katılamayacağım</option>
+        </select>
+        <input type="number" id="guestCount" min="1" max="15" value="1" placeholder="Kişi sayısı" required />
+        <textarea id="note" rows="3" placeholder="Notunuz (isteğe bağlı)"></textarea>
+        <button class="btn" type="submit">Cevabı Gönder</button>
+      </form>
+      <div class="status" id="statusMsg"></div>
+    </div>
+  </main>
+
+  <script>
     const SHEETS_WEBHOOK_URL = "";
-    const audio = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
 
     let audioCtx = null;
-    let masterGain = null;
-    let ambientTimer = null;
+    let pianoTimer = null;
     let isPlaying = false;
-    let usingAmbientFallback = false;
 
-    function setupAudioPipeline() {
+    // Soft piyano için yumuşak akor + arpej dizisi (Hz)
+    const phrase = [
+      { notes: [261.63, 329.63, 392.0, 493.88], stepMs: 620 }, // Cmaj7
+      { notes: [220.0, 261.63, 329.63, 392.0],  stepMs: 640 }, // Am7
+      { notes: [174.61, 220.0, 261.63, 349.23], stepMs: 620 }, // Fmaj7
+      { notes: [196.0, 246.94, 293.66, 392.0],  stepMs: 680 }  // G6
+    ];
+
+    function initPianoAudio() {
       if (audioCtx) return;
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AudioContextClass();
 
-      masterGain = audioCtx.createGain();
-      masterGain.gain.value = 0.28; // Loş, yormayan ses seviyesi
+      // Hafif oda/eko etkisi (delay + feedback)
+      const delay = audioCtx.createDelay(1.0);
+      delay.delayTime.value = 0.28;
 
-      const lowpass = audioCtx.createBiquadFilter();
-      lowpass.type = "lowpass";
-      lowpass.frequency.value = 1350; // Tizleri yumuşatır
-      lowpass.Q.value = 0.7;
+      const feedback = audioCtx.createGain();
+      feedback.gain.value = 0.24;
 
-      const source = audioCtx.createMediaElementSource(audio);
-      source.connect(lowpass);
-      lowpass.connect(masterGain);
-      masterGain.connect(audioCtx.destination);
+      const wetGain = audioCtx.createGain();
+      wetGain.gain.value = 0.22;
+
+      const master = audioCtx.createGain();
+      master.gain.value = 0.42;
+
+      delay.connect(feedback);
+      feedback.connect(delay);
+      delay.connect(wetGain);
+      wetGain.connect(master);
+      master.connect(audioCtx.destination);
+
+      audioCtx._pianoMaster = master;
     }
 
-    function playSoftChord(freqs, durationSec = 5.5) {
-      if (!audioCtx || !masterGain) return;
+    function playPianoNote(freq, duration = 2.6, velocity = 0.14) {
+      if (!audioCtx || !audioCtx._pianoMaster) return;
       const now = audioCtx.currentTime;
 
-      freqs.forEach((freq) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        const filter = audioCtx.createBiquadFilter();
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1600, now);
+      filter.frequency.exponentialRampToValueAtTime(420, now + duration);
 
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(velocity, now + 0.03);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(720, now);
+      // Ana piyano tınısı
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, now);
 
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.055, now + 1.4);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+      // İnce harmonik (daha sıcak ve dolgun)
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 2, now);
 
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(masterGain);
+      const osc2Gain = audioCtx.createGain();
+      osc2Gain.gain.setValueAtTime(0.14, now);
+      osc2Gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
 
-        osc.start(now);
-        osc.stop(now + durationSec + 0.1);
-      });
+      osc1.connect(filter);
+      osc2.connect(osc2Gain);
+      osc2Gain.connect(filter);
+
+      filter.connect(env);
+      env.connect(audioCtx._pianoMaster);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration + 0.05);
+      osc2.stop(now + duration + 0.05);
     }
 
-    function startAmbientFallback() {
-      usingAmbientFallback = true;
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContextClass();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.45;
-        masterGain.connect(audioCtx.destination);
+    function scheduleNextStep(barIndex = 0, noteIndex = 0) {
+      if (!isPlaying) return;
+      const bar = phrase[barIndex % phrase.length];
+      const freq = bar.notes[noteIndex % bar.notes.length];
+
+      // Akor başında hafif bas notası ekle
+      if (noteIndex === 0) {
+        playPianoNote(freq * 0.5, 3.6, 0.11);
       }
+      playPianoNote(freq, 2.7, 0.13);
+
+      const nextNote = noteIndex + 1;
+      const nextBar = nextNote >= bar.notes.length ? barIndex + 1 : barIndex;
+      const wrappedNote = nextNote >= bar.notes.length ? 0 : nextNote;
+
+      pianoTimer = setTimeout(() => scheduleNextStep(nextBar, wrappedNote), bar.stepMs);
+    }
+
+    async function startPiano() {
+      initPianoAudio();
       if (audioCtx.state === "suspended") {
-        audioCtx.resume();
+        await audioCtx.resume();
       }
-
-      // Sakin majör/ekşi-tatlı akor döngüsü (Fmaj7 - Dm9 - Bbmaj7 - C6)
-      const chords = [
-        [174.61, 220.0, 261.63, 329.63],
-        [146.83, 220.0, 261.63, 329.63],
-        [116.54, 174.61, 220.0, 293.66],
-        [130.81, 196.0, 220.0, 329.63]
-      ];
-      let step = 0;
-
-      const trigger = () => {
-        if (!isPlaying || !usingAmbientFallback) return;
-        playSoftChord(chords[step % chords.length], 5.8);
-        step += 1;
-      };
-
-      trigger();
-      clearInterval(ambientTimer);
-      ambientTimer = setInterval(trigger, 4600);
+      clearTimeout(pianoTimer);
+      isPlaying = true;
+      musicBtn.textContent = "🎹 Piyano Açık";
+      scheduleNextStep(0, 0);
     }
 
-    function updateMusicLabel() {
-      musicBtn.textContent = isPlaying ? "🔊 Sakin Müzik Açık" : "🔇 Müzik";
-    }
-
-    async function startMusic() {
-      try {
-        setupAudioPipeline();
-        if (audioCtx.state === "suspended") {
-          await audioCtx.resume();
-        }
-        await audio.play();
-        usingAmbientFallback = false;
-        isPlaying = true;
-        updateMusicLabel();
-      } catch (err) {
-        // muzik.mp3 yoksa veya yüklenemezse loş ambiyansa geç
-        startAmbientFallback();
-        isPlaying = true;
-        updateMusicLabel();
-      }
-    }
-
-    function stopMusic() {
-      audio.pause();
-      clearInterval(ambientTimer);
+    function stopPiano() {
       isPlaying = false;
-      updateMusicLabel();
+      clearTimeout(pianoTimer);
+      musicBtn.textContent = "🔇 Piyano";
     }
 
-    function toggleMusic() {
-      if (isPlaying) {
-        stopMusic();
-      } else {
-        startMusic();
-      }
+    function togglePiano() {
+      if (isPlaying) stopPiano();
+      else startPiano();
     }
 
     function openInvite() {
       document.getElementById("cover").classList.add("hidden");
       document.getElementById("invite").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
-      startMusic();
+      startPiano();
     }
 
     const targetDate = new Date("2027-01-30T19:00:00+03:00").getTime();
@@ -184,3 +393,5 @@
       statusMsg.textContent = "Yanıtınız kaydedildi: " + summary;
     });
   </script>
+</body>
+</html>
