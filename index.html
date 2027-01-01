@@ -23,8 +23,8 @@
           colors: {
             paper: '#FAF7F2',
             cream: '#F3EDE3',
-            ink: '#2C2A27',
-            muted: '#6E6960',
+            ink: '#2F4F3E',
+            muted: '#4E6E5D',
             sage: '#6B7D6B',
             sageDark: '#526252',
             gold: '#B89B6A',
@@ -43,7 +43,7 @@
     /* Subtle paper grain & reveal animations */
     body {
       background-color: #FAF7F2;
-      color: #2C2A27;
+      color: #2F4F3E;
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
@@ -72,6 +72,11 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+    }
+
+    .neon-text {
+      color: #00A81E;
+      text-shadow: 0 0 6px rgba(0, 168, 30, 0.55), 0 0 12px rgba(0, 168, 30, 0.35);
     }
   </style>
 </head>
@@ -217,7 +222,7 @@
       </div>
 
       <p class="font-serif italic text-xl sm:text-2xl text-ink/90 leading-relaxed max-w-xl mx-auto">
-        “Söz törenimizde sizi de aramızda görmekten mutluluk duyarız.”
+        “Kız isteme ve söz kesme törenimizde sizleri de aramızda görmekten mutluluk duyarız.”
       </p>
     </section>
 
@@ -305,8 +310,8 @@
       <div class="text-center mb-7">
         <p class="uppercase tracking-[0.22em] text-xs text-gold mb-2">Katılım Bildirimi</p>
         <h2 class="font-serif text-3xl sm:text-4xl text-ink">LCV</h2>
-        <p class="text-sm text-muted mt-2 max-w-md mx-auto">
-          Hazırlıklarımızı en güzel şekilde tamamlayabilmemiz için katılım durumunuzu paylaşır mısınız?
+        <p class="neon-text text-sm font-medium mt-2 max-w-md mx-auto">
+          Lütfen katılım durumunuzu bildiriniz. Son bildirim tarihi: 25.01.2027
         </p>
       </div>
 
@@ -362,7 +367,13 @@
             </select>
           </div>
 
-          <div>
+          <div class="relative">
+            <span
+              aria-hidden="true"
+              class="hidden sm:flex items-center justify-center absolute -left-3.5 top-[2.35rem] text-sage font-medium text-lg pointer-events-none"
+            >
+              +
+            </span>
             <label for="children-count" class="block text-xs uppercase tracking-wider text-muted mb-2">
               Çocuk Sayısı
             </label>
